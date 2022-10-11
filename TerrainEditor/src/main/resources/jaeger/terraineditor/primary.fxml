@@ -23,7 +23,7 @@
             <HBox alignment="TOP_CENTER" prefHeight="18.0" prefWidth="654.0" spacing="50.0">
                <children>
                   <Button fx:id="heightMapButton" onAction="#handleHeightMapButton" text="Height Map" />
-                  <Button mnemonicParsing="false" text="Tile Editor" />
+                  <Button fx:id="tileEditorButton" mnemonicParsing="false" onAction="#handleTileEditorButton" text="Tile Editor" />
                   <ComboBox prefWidth="150.0" />
                </children>
                <opaqueInsets>
