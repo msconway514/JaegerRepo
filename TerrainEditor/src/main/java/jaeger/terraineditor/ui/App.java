@@ -1,4 +1,4 @@
-package jaeger.terraineditor;
+package jaeger.terraineditor.ui;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;

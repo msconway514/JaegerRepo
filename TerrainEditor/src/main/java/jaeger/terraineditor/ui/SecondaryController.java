@@ -1,4 +1,4 @@
-package jaeger.terraineditor;
+package jaeger.terraineditor.ui;
 
 import java.io.IOException;
 import javafx.fxml.FXML;
