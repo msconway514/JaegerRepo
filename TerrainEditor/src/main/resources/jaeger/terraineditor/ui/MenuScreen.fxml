@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.canvas.Canvas?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1" fx:controller="jaeger.terraineditor.ui.SecondaryController">
+   <top>
+      <VBox alignment="CENTER" spacing="20.0" BorderPane.alignment="CENTER">
+          <children>
+              <Label text="Tile Editor">
+               <font>
+                  <Font size="25.0" />
+               </font>
+            </Label>
+            <HBox alignment="TOP_CENTER" prefHeight="100.0" prefWidth="200.0" spacing="50.0">
+               <children>
+                    <Button fx:id="secondaryButton" onAction="#switchToPrimary" text="Back to Welcome" />
+                  <Button mnemonicParsing="false" text="Add Tiles" />
+                  <Button mnemonicParsing="false" text="Remove Tiles" />
+                  <Button fx:id="tileSelectorButton" mnemonicParsing="false" text="Tile Height slector" />
+               </children>
+            </HBox>
+            <Slider fx:id="elevationSlider" max="255.0" showTickLabels="true" showTickMarks="true" />
+          </children>
+          <padding>
+              <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+          </padding>
+      </VBox>
+   </top>
+   <center>
+      <Canvas height="500.0" width="500.0" BorderPane.alignment="CENTER">
+         <BorderPane.margin>
+            <Insets bottom="20.0" left="40.0" right="40.0" />
+         </BorderPane.margin>
+      </Canvas>
+   </center>
+</BorderPane>
