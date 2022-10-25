@@ -1,35 +1,39 @@
 package jaeger.terraineditor.datamodel;
 
-import javafx.scene.layout.GridPane;
-
 public class TerrainMap {
-	private int gridLength;
-	private int gridWidth;
-	private int rowLength;
-	private int columnLength;
+	public final double DEFAULT_ELEVATION = 50.0;
+
+	//private double tileSize; // for real world printing???
+	private int numRows;
+	private int numColumns;
+	
 	private Tile[][] tileArray;
 
-	public TerrainMap() {
-		gridLength = 300;
-		gridWidth = 300;
-		rowLength= 20;
-		columnLength = 20;
-		Tile[][] tileArray= new Tile[rowLength][columnLength]; 
+	public TerrainMap(int numRows, int numColumns) {
+		this.numRows= numRows;
+		this.numColumns = numColumns;		
+		this.tileArray = new Tile[numRows][numColumns]; 
+		fillArrayWithBlankTiles();		
 	}
 
-	public void generateGrid() {
-		GridPane tileGrid = new GridPane();
-		tileGrid.setPrefSize(gridWidth, gridLength);
+	private void fillArrayWithBlankTiles() {
+		for (int rowIndex = 0; rowIndex < tileArray.length; rowIndex++) {
+			for(int columnIndex = 0; columnIndex < tileArray[rowIndex].length; columnIndex++) {
+				tileArray[rowIndex][columnIndex] = new Tile(rowIndex, columnIndex, DEFAULT_ELEVATION);
+			}
+		}		
 	}
 
-//	public Tile[][] getArray() {
-//		for(int rowIndex = 0; rowIndex < tileArray.length; rowIndex++) {
-//			for(int columnIndex = 0; columnIndex < tileArray[rowIndex].length; columnIndex++) {
-//				
-//				
-//			}
-//			
-//		}
-		
-//	}
+	public int getNumRows() {
+		return numRows;
+	}
+
+	public int getNumColumns() {
+		return numColumns;
+	}
+	
+	public Tile getTileAt(int row, int column) {
+		return tileArray[row][column];
+	}	
+
 }

@@ -17,22 +17,34 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
-        scene = new Scene(loadFXML("primary"), 640, 480);
+        scene = new Scene(loadFXML("WelcomeScreen"), 640, 480);
         stage.setScene(scene);
         stage.show();
     }
+    
+	public static void switchToWelcome() {
+        App.setRoot("WelcomeScreen");		
+	}
+	public static void switchToTileEditor() {
+        App.setRoot("TileEditorScreen");		
+	}
 
-    static void setRoot(String fxml) throws IOException {
+    static void setRoot(String fxml) {
         scene.setRoot(loadFXML(fxml));
     }
 
-    private static Parent loadFXML(String fxml) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource(fxml + ".fxml"));
-        return fxmlLoader.load();
+    private static Parent loadFXML(String fxml) {
+    	try {
+    		FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource(fxml + ".fxml"));
+    		return fxmlLoader.load();
+    	} catch (IOException ex) {
+    		throw new RuntimeException(ex);
+    	}
     }
-
+    
     public static void main(String[] args) {
         launch();
     }
+
 
 }

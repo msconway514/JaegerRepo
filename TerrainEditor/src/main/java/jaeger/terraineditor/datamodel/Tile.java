@@ -1,18 +1,31 @@
 package jaeger.terraineditor.datamodel;
 
-import javafx.scene.shape.Rectangle;
 
 public class Tile {
 	private double elevation;
-	private Rectangle tileSquare;
-	private int tileSize;
+	private int row;
+	private int column;
 	
-	public void generateTile() {
-		tileSquare = new Rectangle();
-		elevation = 50;
+	public Tile(int row, int column, double elevation) {		
+		this.elevation = elevation;
+	}
+
+	public double getElevation() {
+		return elevation;
+	}
+
+	public void setElevation(double elevation) {
+		this.elevation = elevation;
+	}
+
+	public int getRow() {
+		return row;
+	}
+
+	public int getColumn() {
+		return column;
 	}
 	
-	public int getTileSize() {
-		return tileSize;
-	}
+	
+	
 }

@@ -1,0 +1,75 @@
+package jaeger.terraineditor.ui;
+
+import jaeger.terraineditor.datamodel.TerrainMap;
+import jaeger.terraineditor.datamodel.Tile;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.scene.canvas.Canvas;
+import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.control.Button;
+import javafx.scene.control.Slider;
+import javafx.scene.control.ToggleGroup;
+import javafx.scene.paint.Color;
+
+public class TileEditorController {
+
+    @FXML
+    private ToggleGroup ToolButtonGroup;
+
+    @FXML
+    private Slider elevationSlider;
+
+    @FXML
+    private Button secondaryButton;
+
+    @FXML
+    private Canvas tileGridCanvas;
+
+    @FXML 
+    private void initialize() {
+    	
+    	TerrainMap map = new TerrainMap(4, 6);
+
+    	GraphicsContext gc = tileGridCanvas.getGraphicsContext2D();
+    	double canvasWidth = tileGridCanvas.getWidth();
+    	double canvasHeight = tileGridCanvas.getHeight();
+    	double tileWidth = canvasWidth / map.getNumColumns();
+    	double tileHeight = canvasHeight / map.getNumRows();
+    	
+    	for (int r = 0; r < map.getNumRows(); r++) {
+    		for (int c = 0; c < map.getNumColumns(); c++) {
+    			Tile tile = map.getTileAt(r, c);
+    			
+    	    	gc.setStroke(Color.BLUE);
+    	    	gc.setFill(Color.RED); // should depend on tile's elevation
+    	    	double x = tileWidth * c;
+    	    	double y = tileHeight * r;
+    	    	gc.strokeRect(x, y, tileWidth, tileHeight);
+    	    	gc.fillRect(x, y, tileWidth, tileHeight);
+    		}    	
+    	}
+    	
+    	
+    }
+    
+    @FXML
+    void switchToWelcome(ActionEvent event) {
+    	App.switchToWelcome();
+    }
+
+    @FXML
+    void useAddTilesTool(ActionEvent event) {
+
+    }
+
+    @FXML
+    void useRemoveTilesTool(ActionEvent event) {
+
+    }
+
+    @FXML
+    void useTileHeightSelectorTool(ActionEvent event) {
+
+    }
+
+}
