@@ -14,12 +14,14 @@ import java.io.IOException;
 public class App extends Application {
 
     private static Scene scene;
+    private static Stage mainWindow;
 
     @Override
     public void start(Stage stage) throws IOException {
         scene = new Scene(loadFXML("WelcomeScreen"), 640, 480);
         stage.setScene(scene);
         stage.show();
+        mainWindow = stage;
     }
     
 	public static void switchToWelcome() {
@@ -44,6 +46,10 @@ public class App extends Application {
     
     public static void main(String[] args) {
         launch();
+    }
+    
+    public static Stage getMainWindow() {
+    	return mainWindow;
     }
 
 

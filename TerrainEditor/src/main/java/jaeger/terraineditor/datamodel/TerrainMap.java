@@ -23,6 +23,10 @@ public class TerrainMap {
 			}
 		}		
 	}
+	
+	public void setTerrainMap(Tile[][] newTileArray) {
+		tileArray = newTileArray;
+	}
 
 	public int getNumRows() {
 		return numRows;

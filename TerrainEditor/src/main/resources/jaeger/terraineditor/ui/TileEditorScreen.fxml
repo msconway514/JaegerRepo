@@ -18,7 +18,7 @@
           <children>
             <BorderPane>
                <center>
-                    <Label text="Tile Editor">
+                    <Label text="Tile Editor" BorderPane.alignment="TOP_CENTER">
                      <font>
                         <Font size="25.0" />
                      </font>
@@ -36,6 +36,8 @@
                      </toggleGroup>
                   </ToggleButton>
                   <ToggleButton fx:id="showHeightButton" mnemonicParsing="false" onAction="#showHeightAction" text="Show Tile Height" toggleGroup="$ToolButtonGroup" />
+                  <Button fx:id="saveFileAsButton" mnemonicParsing="false" onAction="#saveFileAsAction" text="Save File" />
+                  <Button fx:id="openFileButton" mnemonicParsing="false" onAction="#openFileAction" text="Open File" />
                </children>
             </HBox>
             <Slider fx:id="elevationSlider" max="255.0" showTickLabels="true" showTickMarks="true" />

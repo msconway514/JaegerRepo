@@ -1,16 +1,25 @@
 package jaeger.terraineditor.ui;
 
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+
 import jaeger.terraineditor.datamodel.TerrainMap;
+import jaeger.terraineditor.datamodel.TerrainMapIO;
 import jaeger.terraineditor.datamodel.Tile;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
+import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.paint.Color;
+import javafx.stage.FileChooser;
 
 public class TileEditorController {
 
@@ -21,13 +30,19 @@ public class TileEditorController {
     private Slider elevationSlider;
 
     @FXML
-    private Button secondaryButton;
-
-    @FXML
     private Canvas tileGridCanvas;
     
     @FXML 
     private Label heightLabel;
+    
+    @FXML 
+    private ToggleButton editTileButton; 
+    
+    @FXML
+    private Button openFileButton;
+    
+    @FXML
+    private Button saveFileAsButton;
 
     @FXML 
     private void initialize() {
@@ -46,7 +61,7 @@ public class TileEditorController {
     		for (int c = 0; c < map.getNumColumns(); c++) {
     			Tile tile = map.getTileAt(r, c);
     			
-    	    	gc.setStroke(Color.BLUE);
+    	    	gc.setStroke(Color.GREEN);
     	    	int rgbVal = tile.getElevation();
     	    	Color color = Color.rgb(rgbVal, rgbVal, rgbVal);
     	    	gc.setFill(color); // should depend on tile's elevation
@@ -68,11 +83,34 @@ public class TileEditorController {
     @FXML
     void editTileAction(ActionEvent event) {
     	elevationSlider.setVisible(true);
-    	
+    
     }
     
     @FXML 
     void showHeightAction(ActionEvent event) {
     	heightLabel.setVisible(true);
+    	
     }
+    
+    @FXML
+    void openFileAction(ActionEvent event) {
+    	FileChooser openChooser = new FileChooser();
+    	FileChooser.ExtensionFilter extFilter = new FileChooser.ExtensionFilter("Terrain Map (*.terrainmap)", "*.terrainmap");
+    	openChooser.getExtensionFilters().add(extFilter);
+    	File inputFile = openChooser.showOpenDialog(App.getMainWindow());
+    	if (inputFile != null) {
+    		try {
+    			TerrainMap map = TerrainMapIO.loadTerrainMapCollectionFromJSONFile(inputFile);
+    			TerrainMap.setTerrainMap(map); //Check if matches with tile array in terrain map
+    		}
+    		catch (FileNotFoundException ex) {
+    			new Alert(AlertType.ERROR, "The file you tried to open could not be found.").showAndWait();
+    		}
+    		catch (IOException ex) {
+    			new Alert(AlertType.ERROR, "The file you tried to open could not be found.").showAndWait();
+    		}
+    	}
+    }
+    
+    
 }
