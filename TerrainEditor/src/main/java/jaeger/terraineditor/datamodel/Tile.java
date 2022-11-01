@@ -2,19 +2,19 @@ package jaeger.terraineditor.datamodel;
 
 
 public class Tile {
-	private double elevation;
+	private int elevation;
 	private int row;
 	private int column;
 	
-	public Tile(int row, int column, double elevation) {		
+	public Tile(int row, int column, int elevation) {		
 		this.elevation = elevation;
 	}
 
-	public double getElevation() {
+	public int getElevation() {
 		return elevation;
 	}
 
-	public void setElevation(double elevation) {
+	public void setElevation(int elevation) {
 		this.elevation = elevation;
 	}
 

@@ -41,7 +41,9 @@ public class TileEditorController {
     			Tile tile = map.getTileAt(r, c);
     			
     	    	gc.setStroke(Color.BLUE);
-    	    	gc.setFill(Color.RED); // should depend on tile's elevation
+    	    	int rgbVal = tile.getElevation();
+    	    	Color color = Color.rgb(rgbVal, rgbVal, rgbVal);
+    	    	gc.setFill(color); // should depend on tile's elevation
     	    	double x = tileWidth * c;
     	    	double y = tileHeight * r;
     	    	gc.strokeRect(x, y, tileWidth, tileHeight);
