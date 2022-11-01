@@ -46,7 +46,7 @@ public class TileEditorController {
 
     @FXML 
     private void initialize() {
-    	TerrainMap map = new TerrainMap(4, 6);
+    	TerrainMap map = App.getTerrainMap();
     	
     	elevationSlider.setVisible(false);
     	heightLabel.setVisible(false); 
@@ -101,7 +101,7 @@ public class TileEditorController {
     	if (inputFile != null) {
     		try {
     			TerrainMap map = TerrainMapIO.loadTerrainMapCollectionFromJSONFile(inputFile);
-    			TerrainMap.setTerrainMap(map); //Check if matches with tile array in terrain map
+    			App.setTerrainMap(map); //Check if matches with tile array in terrain map
     		}
     		catch (FileNotFoundException ex) {
     			new Alert(AlertType.ERROR, "The file you tried to open could not be found.").showAndWait();
@@ -111,6 +111,14 @@ public class TileEditorController {
     		}
     	}
     }
+    
+
+    @FXML
+    void saveFileAsAction(ActionEvent event) {
+    	
+
+    }
+
     
     
 }

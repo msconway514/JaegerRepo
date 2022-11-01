@@ -8,6 +8,8 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
+import jaeger.terraineditor.datamodel.TerrainMap;
+
 /**
  * JavaFX App
  */
@@ -15,6 +17,7 @@ public class App extends Application {
 
     private static Scene scene;
     private static Stage mainWindow;
+    private static TerrainMap terrainMap = new TerrainMap(4, 6);
 
     @Override
     public void start(Stage stage) throws IOException {
@@ -51,6 +54,14 @@ public class App extends Application {
     public static Stage getMainWindow() {
     	return mainWindow;
     }
+
+	public static TerrainMap getTerrainMap() {
+		return terrainMap;
+	}
+
+	public static void setTerrainMap(TerrainMap map) {
+		App.terrainMap = map;
+	}
 
 
 }
