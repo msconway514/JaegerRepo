@@ -2,7 +2,11 @@ package jaeger.terraineditor.ui;
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.FileWriter;
 import java.io.IOException;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 
 import jaeger.terraineditor.datamodel.TerrainMap;
 import jaeger.terraineditor.datamodel.TerrainMapIO;
@@ -93,6 +97,22 @@ public class TileEditorController {
     }
     
     @FXML
+    void saveFileAsAction(ActionEvent event) {
+    	FileChooser saveChooser = new FileChooser();
+    	FileChooser.ExtensionFilter extFilter = new FileChooser.ExtensionFilter("Terrain Maps (*.terrainmap)", "*.terrainmap");
+    	saveChooser.getExtensionFilters().add(extFilter);
+    	File outputFile = saveChooser.showSaveDialog(App.getMainWindow());
+    	if (outputFile != null) {
+    		TerrainMap map = App.getTerrainMap();
+    		try {
+				TerrainMapIO.saveTerrainMapAsJSONFile(map, outputFile);
+			} catch (IOException ex) {
+	    		new Alert(AlertType.ERROR, "An I/O error occurred while trying to save this file.").showAndWait();			
+			}
+    	}
+    }
+    
+    @FXML
     void openFileAction(ActionEvent event) {
     	FileChooser openChooser = new FileChooser();
     	FileChooser.ExtensionFilter extFilter = new FileChooser.ExtensionFilter("Terrain Map (*.terrainmap)", "*.terrainmap");
@@ -111,14 +131,6 @@ public class TileEditorController {
     		}
     	}
     }
-    
-
-    @FXML
-    void saveFileAsAction(ActionEvent event) {
-    	
-
-    }
-
     
     
 }
