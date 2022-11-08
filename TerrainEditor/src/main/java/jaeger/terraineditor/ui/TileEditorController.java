@@ -5,6 +5,7 @@ import java.io.FileNotFoundException;
 import java.io.FileWriter;
 import java.io.IOException;
 
+
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
@@ -22,6 +23,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.paint.Color;
 import javafx.stage.FileChooser;
 
@@ -47,20 +49,27 @@ public class TileEditorController {
     
     @FXML
     private Button saveFileAsButton;
+    
+    private TerrainMap map; 
+    
 
     @FXML 
     private void initialize() {
-    	TerrainMap map = App.getTerrainMap();
+    	map = App.getTerrainMap();
     	
     	elevationSlider.setVisible(false);
     	heightLabel.setVisible(false); 
-
+    	drawGridOnCanvas();	
+    }
+    
+    
+    private void drawGridOnCanvas() {
     	GraphicsContext gc = tileGridCanvas.getGraphicsContext2D();
     	double canvasWidth = tileGridCanvas.getWidth();
     	double canvasHeight = tileGridCanvas.getHeight();
     	double tileWidth = canvasWidth / map.getNumColumns();
     	double tileHeight = canvasHeight / map.getNumRows();
-    	
+    
     	for (int r = 0; r < map.getNumRows(); r++) {
     		for (int c = 0; c < map.getNumColumns(); c++) {
     			Tile tile = map.getTileAt(r, c);
@@ -76,8 +85,31 @@ public class TileEditorController {
     		}    	
     	}
     	
+    	//System.out.println(map.getTileArray());
+    }
+    
+  
+    
+    
+    @FXML
+    void handleCanvasClick(MouseEvent event) {
+    	double x = event.getX();
+    	double y = event.getY();
+    	Tile tileToEdit = getTile(x, y);
+    	tileToEdit.setElevation((int)elevationSlider.getValue());
+    	map = App.getTerrainMap();
+    	drawGridOnCanvas(); 
     	
     }
+    
+    private Tile getTile(double x, double y) {
+    	int num = map.getNumColumns();
+    	int rowNum = (int) Math.round(x/num);
+    	int colNum = (int) Math.round(y/num);
+    	return map.getTileAt(rowNum, colNum);
+    	
+    }
+
     
     @FXML
     void switchToWelcome(ActionEvent event) {
