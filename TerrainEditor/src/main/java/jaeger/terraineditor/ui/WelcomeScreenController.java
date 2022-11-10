@@ -1,12 +1,22 @@
 package jaeger.terraineditor.ui;
 
-import java.io.IOException;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 
 public class WelcomeScreenController {
 
     @FXML
-    private void switchToTileEditor() throws IOException {
-        App.switchToTileEditor();
+    private Button TerrainBuilder;
+
+    @FXML
+    void switchToAbout(ActionEvent event) {
+    	//App.switchToAbout();
     }
+
+    @FXML
+    void switchToTileEditor(ActionEvent event) {
+    	App.switchToTileEditor();
+    }
+
 }

@@ -17,8 +17,8 @@ public class App extends Application {
 
     private static Scene scene;
     private static Stage mainWindow;
-    private static int size = 15; 
-    private static TerrainMap terrainMap = new TerrainMap(size, size);
+    private static int canvasBoxLength = 15; 
+    private static TerrainMap terrainMap = new TerrainMap(canvasBoxLength);
 
     @Override
     public void start(Stage stage) throws IOException {

@@ -39,9 +39,6 @@ public class TileEditorController {
     private Canvas tileGridCanvas;
     
     @FXML 
-    private Label heightLabel;
-    
-    @FXML 
     private ToggleButton editTileButton; 
     
     @FXML
@@ -49,6 +46,9 @@ public class TileEditorController {
     
     @FXML
     private Button saveFileAsButton;
+    
+    @FXML
+    private Button helpButton;
     
     private TerrainMap map; 
     
@@ -58,7 +58,6 @@ public class TileEditorController {
     	map = App.getTerrainMap();
     	
     	elevationSlider.setVisible(false);
-    	heightLabel.setVisible(false); 
     	drawGridOnCanvas();	
     }
     
@@ -67,11 +66,11 @@ public class TileEditorController {
     	GraphicsContext gc = tileGridCanvas.getGraphicsContext2D();
     	double canvasWidth = tileGridCanvas.getWidth();
     	double canvasHeight = tileGridCanvas.getHeight();
-    	double tileWidth = canvasWidth / map.getNumColumns();
-    	double tileHeight = canvasHeight / map.getNumRows();
+    	double tileWidth = canvasWidth / map.getCanvasBoxLength();
+    	double tileHeight = canvasHeight / map.getCanvasBoxLength();
     
-    	for (int r = 0; r < map.getNumRows(); r++) {
-    		for (int c = 0; c < map.getNumColumns(); c++) {
+    	for (int r = 0; r < map.getCanvasBoxLength(); r++) {
+    		for (int c = 0; c < map.getCanvasBoxLength(); c++) {
     			Tile tile = map.getTileAt(r, c);
     			
     	    	gc.setStroke(Color.GREEN);
@@ -103,7 +102,7 @@ public class TileEditorController {
     }
     
     private Tile getTile(double x, double y) {
-    	int num = map.getNumColumns();
+    	int num = map.getCanvasBoxLength();
     	int rowNum = (int) Math.round(x/num);
     	int colNum = (int) Math.round(y/num);
     	return map.getTileAt(rowNum, colNum);
@@ -124,7 +123,7 @@ public class TileEditorController {
     
     @FXML 
     void showHeightAction(ActionEvent event) {
-    	heightLabel.setVisible(true);
+   
     	
     }
     

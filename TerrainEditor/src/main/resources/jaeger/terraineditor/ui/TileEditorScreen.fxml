@@ -12,23 +12,36 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1" fx:controller="jaeger.terraineditor.ui.TileEditorController">
+<BorderPane xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="jaeger.terraineditor.ui.TileEditorController">
    <top>
       <VBox alignment="CENTER" spacing="20.0" BorderPane.alignment="CENTER">
           <children>
             <BorderPane>
                <center>
-                    <Label text="Tile Editor" BorderPane.alignment="TOP_CENTER">
-                     <font>
-                        <Font size="25.0" />
-                     </font>
-                  </Label>
+                  <VBox prefHeight="0.0" prefWidth="540.0" BorderPane.alignment="CENTER">
+                     <children>
+                        <HBox alignment="TOP_CENTER" prefHeight="49.0" prefWidth="540.0" spacing="40.0">
+                           <children>
+                                <Button fx:id="welcomeScreen" onAction="#switchToWelcome" text="Back to Welcome" />
+                              <Button fx:id="openFileButton" mnemonicParsing="false" onAction="#openFileAction" text="Open File" />
+                              <Button fx:id="saveFileAsButton" mnemonicParsing="false" onAction="#saveFileAsAction" text="Save File" />
+                              <Button fx:id="helpButton" mnemonicParsing="false" text="Help" />
+                           </children>
+                        </HBox>
+                        <HBox alignment="TOP_CENTER" prefHeight="75.0" prefWidth="540.0">
+                           <children>
+                                <Label prefHeight="48.0" prefWidth="119.0" text="Tile Editor">
+                                 <font>
+                                    <Font size="25.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
                </center>
-               <left>
-                    <Button fx:id="secondaryButton" onAction="#switchToWelcome" text="Back to Welcome" BorderPane.alignment="CENTER" />
-               </left>
             </BorderPane>
-            <HBox alignment="TOP_CENTER" prefHeight="100.0" prefWidth="200.0" spacing="50.0">
+            <HBox alignment="TOP_CENTER" prefHeight="0.0" prefWidth="540.0" spacing="50.0">
                <children>
                   <ToggleButton fx:id="editTileButton" mnemonicParsing="false" onAction="#editTileAction" text="Edit Tiles">
                      <toggleGroup>
@@ -36,12 +49,9 @@
                      </toggleGroup>
                   </ToggleButton>
                   <ToggleButton fx:id="showHeightButton" mnemonicParsing="false" onAction="#showHeightAction" text="Show Tile Height" toggleGroup="$ToolButtonGroup" />
-                  <Button fx:id="saveFileAsButton" mnemonicParsing="false" onAction="#saveFileAsAction" text="Save File" />
-                  <Button fx:id="openFileButton" mnemonicParsing="false" onAction="#openFileAction" text="Open File" />
                </children>
             </HBox>
             <Slider fx:id="elevationSlider" max="255.0" showTickLabels="true" showTickMarks="true" />
-            <Label fx:id="heightLabel" text="Height:" />
           </children>
           <padding>
               <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />

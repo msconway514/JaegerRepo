@@ -4,15 +4,14 @@ public class TerrainMap {
 	public final int DEFAULT_ELEVATION = 150;
 
 	//private double tileSize; // for real world printing???
-	private int numRows;
-	private int numColumns;
+	private int canvasBoxLength;
 	
 	private Tile[][] tileArray;
 
-	public TerrainMap(int numRows, int numColumns) {
-		this.numRows= numRows;
-		this.numColumns = numColumns;		
-		this.tileArray = new Tile[numRows][numColumns]; 
+	public TerrainMap(int canvasBoxLength) {
+		this.canvasBoxLength= canvasBoxLength;
+
+		this.tileArray = new Tile[canvasBoxLength][canvasBoxLength]; 
 		fillArrayWithBlankTiles();		
 	}
 
@@ -25,14 +24,10 @@ public class TerrainMap {
 	}
 	
 
-	public int getNumRows() {
-		return numRows;
+	public int getCanvasBoxLength() {
+		return canvasBoxLength;
 	}
 
-	public int getNumColumns() {
-		return numColumns;
-	}
-	
 	public Tile getTileAt(int row, int column) {
 		return tileArray[row][column];
 	}
