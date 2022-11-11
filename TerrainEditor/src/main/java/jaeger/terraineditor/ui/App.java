@@ -31,6 +31,11 @@ public class App extends Application {
 	public static void switchToWelcome() {
         App.setRoot("WelcomeScreen");		
 	}
+	
+	public static void switchToAbout() {
+        App.setRoot("AboutScreen");		
+	}
+	
 	public static void switchToTileEditor() {
         App.setRoot("TileEditorScreen");		
 	}

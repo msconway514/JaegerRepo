@@ -6,14 +6,17 @@ import javafx.scene.control.Button;
 
 public class WelcomeScreenController {
 
-    @FXML
+	@FXML
+    private Button About;
+	
+	@FXML
     private Button TerrainBuilder;
-
+    
     @FXML
     void switchToAbout(ActionEvent event) {
-    	//App.switchToAbout();
+    	App.switchToAbout();
     }
-
+    
     @FXML
     void switchToTileEditor(ActionEvent event) {
     	App.switchToTileEditor();
