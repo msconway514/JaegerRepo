@@ -40,7 +40,7 @@
    <top>
       <HBox prefHeight="100.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <children>
-            <Button fx:id="About" alignment="BOTTOM_LEFT" contentDisplay="BOTTOM" mnemonicParsing="false" onAction="#switchToWelcome" text="Back to Welcome" />
+            <Button fx:id="welcomeScreenButton" alignment="BOTTOM_LEFT" contentDisplay="BOTTOM" mnemonicParsing="false" onAction="#switchToWelcome" text="Back to Welcome" />
             <Label alignment="CENTER" contentDisplay="CENTER" text="About Page">
                <font>
                   <Font name="Chalkboard SE Light" size="35.0" />

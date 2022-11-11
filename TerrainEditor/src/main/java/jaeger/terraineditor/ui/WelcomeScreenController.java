@@ -7,10 +7,10 @@ import javafx.scene.control.Button;
 public class WelcomeScreenController {
 
 	@FXML
-    private Button About;
+    private Button AboutButton;
 	
 	@FXML
-    private Button TerrainBuilder;
+    private Button TerrainBuilderButton;
     
     @FXML
     void switchToAbout(ActionEvent event) {
