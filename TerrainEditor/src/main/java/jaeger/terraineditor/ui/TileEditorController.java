@@ -66,21 +66,21 @@ public class TileEditorController {
     	GraphicsContext gc = tileGridCanvas.getGraphicsContext2D();
     	double canvasWidth = tileGridCanvas.getWidth();
     	double canvasHeight = tileGridCanvas.getHeight();
-    	double tileWidth = canvasWidth / map.getCanvasBoxLength();
-    	double tileHeight = canvasHeight / map.getCanvasBoxLength();
+    	double tileSize = canvasWidth / map.getCanvasBoxLength();
+    	
     
     	for (int r = 0; r < map.getCanvasBoxLength(); r++) {
     		for (int c = 0; c < map.getCanvasBoxLength(); c++) {
     			Tile tile = map.getTileAt(r, c);
     			
-    	    	gc.setStroke(Color.GREEN);
+    	    	gc.setStroke(Color.BLACK);
     	    	int rgbVal = tile.getElevation();
     	    	Color color = Color.rgb(rgbVal, rgbVal, rgbVal);
     	    	gc.setFill(color); // should depend on tile's elevation
-    	    	double x = tileWidth * c;
-    	    	double y = tileHeight * r;
-    	    	gc.strokeRect(x, y, tileWidth, tileHeight);
-    	    	gc.fillRect(x, y, tileWidth, tileHeight);
+    	    	double x = tileSize * c;
+    	    	double y = tileSize * r;
+    	    	gc.strokeRect(x, y, tileSize, tileSize);
+    	    	gc.fillRect(x, y, tileSize, tileSize);
     		}    	
     	}
     	

@@ -1,7 +1,7 @@
 package jaeger.terraineditor.datamodel;
 
 public class TerrainMap {
-	public final int DEFAULT_ELEVATION = 150;
+	public final int DEFAULT_ELEVATION = 50;
 
 	//private double tileSize; // for real world printing???
 	private int canvasBoxLength;
