@@ -57,7 +57,7 @@ public class TileEditorController {
 
     @FXML 
     private void initialize() {
-    	
+    	App.getMainWindow().setTitle("Grid Editor");
     	elevationSlider.setVisible(false);
     	drawGridOnCanvas();	
     }
