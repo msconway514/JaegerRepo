@@ -11,6 +11,8 @@ public class Tile {
 	
 	public Tile(int row, int column, int elevation) {		
 		this.elevation = elevation;
+		this.row = row;
+		this.column = column;
 	}
 
 	public int getElevation() {

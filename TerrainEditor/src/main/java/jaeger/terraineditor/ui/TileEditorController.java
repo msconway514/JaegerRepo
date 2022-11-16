@@ -158,6 +158,7 @@ public class TileEditorController {
     		try {
     			TerrainMap map = TerrainMapIO.loadTerrainMapCollectionFromJSONFile(inputFile);
     			App.setTerrainMap(map); //Check if matches with tile array in terrain map
+    			drawGridOnCanvas();
     		}
     		catch (FileNotFoundException ex) {
     			new Alert(AlertType.ERROR, "The file you tried to open could not be found.").showAndWait();
