@@ -2,16 +2,19 @@ package jaeger.terraineditor.datamodel;
 
 public class TerrainMap {
 	public final int DEFAULT_ELEVATION = 50;
+	public final int MAX_ELEVATION = 255; 
 
 	//private double tileSize; // for real world printing???
-	private int canvasBoxLength;
+	private int numRows;
+	private int numColumns;
 	
 	private Tile[][] tileArray;
 
-	public TerrainMap(int canvasBoxLength) {
-		this.canvasBoxLength= canvasBoxLength;
+	public TerrainMap(int numRows, int numColumns) {
+		this.numRows= numRows;
+		this.numColumns = numColumns; 
 
-		this.tileArray = new Tile[canvasBoxLength][canvasBoxLength]; 
+		this.tileArray = new Tile[numRows][numColumns]; 
 		fillArrayWithBlankTiles();		
 	}
 
@@ -22,10 +25,13 @@ public class TerrainMap {
 			}
 		}		
 	}
-	
 
-	public int getCanvasBoxLength() {
-		return canvasBoxLength;
+	public int getNumRows() {
+		return numRows;
+	}
+
+	public int getNumColumns() {
+		return numColumns;
 	}
 
 	public Tile getTileAt(int row, int column) {

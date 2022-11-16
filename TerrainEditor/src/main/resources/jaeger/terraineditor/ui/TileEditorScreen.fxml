@@ -51,7 +51,7 @@
       </VBox>
    </top>
    <center>
-      <Canvas fx:id="tileGridCanvas" height="500.0" width="500.0" BorderPane.alignment="CENTER">
+      <Canvas fx:id="tileGridCanvas" height="500.0" onMouseClicked="#handleCanvasClick" width="500.0" BorderPane.alignment="CENTER">
          <BorderPane.margin>
             <Insets bottom="20.0" left="40.0" right="40.0" />
          </BorderPane.margin>

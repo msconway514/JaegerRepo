@@ -49,31 +49,38 @@ public class TileEditorController {
     
     @FXML
     private Button helpButton;
-    
-    private TerrainMap map; 
+   
     
 
     @FXML 
     private void initialize() {
-    	map = App.getTerrainMap();
     	
     	elevationSlider.setVisible(false);
     	drawGridOnCanvas();	
     }
     
-    
-    private void drawGridOnCanvas() {
-    	GraphicsContext gc = tileGridCanvas.getGraphicsContext2D();
+    private double getTileSize() { 
+    	TerrainMap map = App.getTerrainMap(); 
     	double canvasWidth = tileGridCanvas.getWidth();
     	double canvasHeight = tileGridCanvas.getHeight();
-    	double tileSize = canvasWidth / map.getCanvasBoxLength();
+    	double tileSizeW = canvasWidth / map.getNumColumns();
+    	double tileSizeH = canvasHeight / map.getNumRows();
+    	double tileSize = Math.min(tileSizeW, tileSizeH); 
+    	return tileSize; 
     	
+    }
     
-    	for (int r = 0; r < map.getCanvasBoxLength(); r++) {
-    		for (int c = 0; c < map.getCanvasBoxLength(); c++) {
+    
+    private void drawGridOnCanvas() {
+    	TerrainMap map = App.getTerrainMap(); 
+    	GraphicsContext gc = tileGridCanvas.getGraphicsContext2D();  	
+    	double tileSize = getTileSize(); 
+    
+    	for (int r = 0; r < map.getNumRows(); r++) {
+    		for (int c = 0; c < map.getNumColumns(); c++) {
     			Tile tile = map.getTileAt(r, c);
     			
-    	    	gc.setStroke(Color.BLACK);
+    	    	gc.setStroke(Color.DARKSEAGREEN);
     	    	int rgbVal = tile.getElevation();
     	    	Color color = Color.rgb(rgbVal, rgbVal, rgbVal);
     	    	gc.setFill(color); // should depend on tile's elevation
@@ -96,17 +103,15 @@ public class TileEditorController {
     	double y = event.getY();
     	Tile tileToEdit = getTile(x, y);
     	tileToEdit.setElevation((int)elevationSlider.getValue());
-    	map = App.getTerrainMap();
     	drawGridOnCanvas(); 
     	
     }
     
     private Tile getTile(double x, double y) {
-    	int num = map.getCanvasBoxLength();
-    	int rowNum = (int) Math.round(x/num);
-    	int colNum = (int) Math.round(y/num);
-    	return map.getTileAt(rowNum, colNum);
-    	
+    	double tileSize = getTileSize(); 
+    	int colNum = (int) (x/tileSize);
+    	int rowNum = (int) (y/tileSize);
+    	return App.getTerrainMap().getTileAt(rowNum, colNum);
     }
 
     
