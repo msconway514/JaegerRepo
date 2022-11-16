@@ -14,14 +14,14 @@
    <right>
       <ImageView fitHeight="191.0" fitWidth="267.0" pickOnBounds="true" preserveRatio="true" BorderPane.alignment="TOP_CENTER">
          <image>
-            <Image url="@../../../../../../../../../Downloads/IMG-2171.jpg" />
+            <Image url="@../../../../../Downloads/IMG-2171.jpg" />
          </image>
       </ImageView>
    </right>
    <bottom>
       <ImageView fitHeight="176.0" fitWidth="324.0" pickOnBounds="true" preserveRatio="true" BorderPane.alignment="CENTER_RIGHT">
          <image>
-            <Image url="@../../../../../../../../../Downloads/jeager.jpeg" />
+            <Image url="@jaeger.jpg" />
          </image>
       </ImageView>
    </bottom>
@@ -33,7 +33,7 @@
                   <Font size="28.0" />
                </font>
             </Label>
-            <TextArea prefHeight="157.0" prefWidth="330.0" text="Git Ninja: Max Robertson&#10;&#10;SCRUM Master: Leandra Gottschalk&#10;&#10;Product Owner: Maya Conway&#10;&#10;QA Testing Maven: Logan Hansen&#10;" />
+            <TextArea prefHeight="157.0" prefWidth="330.0" text="Git Ninja: Max Robertson&#10;&#10;SCRUM Master: Leandra Gottschalk&#10;&#10;Product Owner: Maya Conway&#10;&#10;QA Testing Maven: Logan Hansen&#10;&#10;--------&#10;Image credits:&#10;Jaeger photo by pcoin on Flickr" />
          </children>
       </VBox>
    </center>
