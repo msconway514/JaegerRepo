@@ -49,6 +49,9 @@ public class TileEditorController {
     
     @FXML
     private Button helpButton;
+    
+    @FXML 
+    private ToggleButton showHeightButton;
    
     
 
@@ -88,6 +91,10 @@ public class TileEditorController {
     	    	double y = tileSize * r;
     	    	gc.strokeRect(x, y, tileSize, tileSize);
     	    	gc.fillRect(x, y, tileSize, tileSize);
+    	    	if (showHeightButton.isSelected()) {
+    	    		gc.setFill(Color.RED);
+    	    		gc.fillText("" + tile.getElevation(), (x + tileSize/6), (y + tileSize/2));
+    	    	}
     		}    	
     	}
     	
@@ -128,8 +135,7 @@ public class TileEditorController {
     
     @FXML 
     void showHeightAction(ActionEvent event) {
-   
-    	
+    	drawGridOnCanvas();
     }
     
     @FXML
