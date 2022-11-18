@@ -63,70 +63,23 @@ public class TileEditorController {
     
     
     
-    
-    
-
+    //FXML initializer and event handlers
+   
     @FXML 
     private void initialize() {
     	App.getMainWindow().setTitle("Grid Editor");
     	showHeightCheckBox.setVisible(true);
     	drawGridOnCanvas();	
     }
-    
-    private double getTileSize() { 
-    	TerrainMap map = App.getTerrainMap(); 
-    	double canvasWidth = tileGridCanvas.getWidth();
-    	double canvasHeight = tileGridCanvas.getHeight();
-    	double tileSizeW = canvasWidth / map.getNumColumns();
-    	double tileSizeH = canvasHeight / map.getNumRows();
-    	double tileSize = Math.min(tileSizeW, tileSizeH); 
-    	return tileSize; 
-    	
-    }
-    
-    
-    private void drawGridOnCanvas() {
-    	TerrainMap map = App.getTerrainMap(); 
-    	GraphicsContext gc = tileGridCanvas.getGraphicsContext2D();  
-    	double tileSize = getTileSize(); 
-    
-    	for (int r = 0; r < map.getNumRows(); r++) {
-    		for (int c = 0; c < map.getNumColumns(); c++) {
-    			Tile tile = map.getTileAt(r, c);
-    	    	int elevation = tile.getElevation();
-    	    	gc.setStroke(Color.BLACK);
-    	    	int rgbVal = tile.getElevation();
-    	    	Color color = Color.rgb(rgbVal, rgbVal, rgbVal);
-    	    	gc.setFill(color); // should depend on tile's elevation
-    	    	double x = tileSize * c;
-    	    	double y = tileSize * r;
-    	    	gc.strokeRect(x, y, tileSize, tileSize);
-    	    	gc.fillRect(x, y, tileSize, tileSize);
-    	    	if (showHeightCheckBox.isSelected()) {
-    	    		if (elevation > 150) {
-    	    			gc.setFill(Color.BLACK);
-    	    		}
-    	    		else { 
-    	    		gc.setFill(Color.WHITE);
-    	    		} 
-    	    		gc.fillText("" + elevation, (x + tileSize/6), (y + tileSize/2));
-    	    	}
-    		}    	
-    	}
-    	
-    	//System.out.println(map.getTileArray());
-    }
-    
   
-    
-    
     @FXML
     void handleCanvasClick(MouseEvent event) {
-    	double x = event.getX();
-    	double y = event.getY();
-    	Tile tileToEdit = getTile(x, y);
-    	tileToEdit.setElevation((int)elevationSlider.getValue());
-    	drawGridOnCanvas(); 
+    	generalCanvasInteraction(event); 
+    }
+    
+    @FXML
+    void handleCanvasDrag(MouseEvent event) {
+    	generalCanvasInteraction(event); 
     	
     }
     
@@ -135,15 +88,6 @@ public class TileEditorController {
 
 //    	drawGridOnCanvas();
     }
-    
-    
-    private Tile getTile(double x, double y) {
-    	double tileSize = getTileSize(); 
-    	int colNum = (int) (x/tileSize);
-    	int rowNum = (int) (y/tileSize);
-    	return App.getTerrainMap().getTileAt(rowNum, colNum);
-    }
-
     
     @FXML
     void switchToWelcome(ActionEvent event) {
@@ -207,6 +151,69 @@ public class TileEditorController {
     		}
     	}
     }
+    
+    
+    //Private helper methods for FXML event handlers
+    
+    private void drawGridOnCanvas() {
+    	TerrainMap map = App.getTerrainMap(); 
+    	GraphicsContext gc = tileGridCanvas.getGraphicsContext2D();  
+    	double tileSize = getTileSize(); 
+    
+    	for (int r = 0; r < map.getNumRows(); r++) {
+    		for (int c = 0; c < map.getNumColumns(); c++) {
+    			Tile tile = map.getTileAt(r, c);
+    	    	int elevation = tile.getElevation();
+    	    	gc.setStroke(Color.BLACK);
+    	    	int rgbVal = tile.getElevation();
+    	    	Color color = Color.rgb(rgbVal, rgbVal, rgbVal);
+    	    	gc.setFill(color); // should depend on tile's elevation
+    	    	double x = tileSize * c;
+    	    	double y = tileSize * r;
+    	    	gc.strokeRect(x, y, tileSize, tileSize);
+    	    	gc.fillRect(x, y, tileSize, tileSize);
+    	    	if (showHeightCheckBox.isSelected()) {
+    	    		if (elevation > 150) {
+    	    			gc.setFill(Color.BLACK);
+    	    		}
+    	    		else { 
+    	    		gc.setFill(Color.WHITE);
+    	    		} 
+    	    		gc.fillText("" + elevation, (x + tileSize/6), (y + tileSize/2));
+    	    	}
+    		}    	
+    	}
+    	
+    }
+    
+    // A helper method for handling click and drag events
+    private void generalCanvasInteraction(MouseEvent event) {
+    	double x = event.getX();
+    	double y = event.getY();
+    	Tile tileToEdit = getTile(x, y);
+    	tileToEdit.setElevation((int)elevationSlider.getValue());
+    	drawGridOnCanvas();
+    }
+    
+    private Tile getTile(double x, double y) {
+    	double tileSize = getTileSize(); 
+    	int colNum = (int) (x/tileSize);
+    	int rowNum = (int) (y/tileSize);
+    	return App.getTerrainMap().getTileAt(rowNum, colNum);
+    }
+    
+    private double getTileSize() { 
+    	TerrainMap map = App.getTerrainMap(); 
+    	double canvasWidth = tileGridCanvas.getWidth();
+    	double canvasHeight = tileGridCanvas.getHeight();
+    	double tileSizeW = canvasWidth / map.getNumColumns();
+    	double tileSizeH = canvasHeight / map.getNumRows();
+    	double tileSize = Math.min(tileSizeW, tileSizeH); 
+    	return tileSize; 
+    	
+    }
+    
+
     
     
 }
