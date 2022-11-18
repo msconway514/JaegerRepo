@@ -31,7 +31,9 @@ import javafx.scene.paint.Color;
 import javafx.stage.FileChooser;
 
 public class TileEditorController {
-
+	
+	private Tile hoverTile;
+	
     @FXML
     private ToggleGroup ToolButtonGroup;
     
@@ -85,8 +87,11 @@ public class TileEditorController {
     
     @FXML
     void handleCanvasHover(MouseEvent event) {
-
-//    	drawGridOnCanvas();
+    	double x = event.getX();
+    	double y = event.getY();
+    	Tile tileToEdit = getTile(x, y);
+    	hoverTile = tileToEdit; 
+    	drawGridOnCanvas();
     }
     
     @FXML
@@ -164,7 +169,12 @@ public class TileEditorController {
     		for (int c = 0; c < map.getNumColumns(); c++) {
     			Tile tile = map.getTileAt(r, c);
     	    	int elevation = tile.getElevation();
+    	    	if (tile.equals(hoverTile)){ 
+    	    		gc.setStroke(Color.RED); 
+    	    	}
+    	    	else { 
     	    	gc.setStroke(Color.BLACK);
+    	    	} 
     	    	int rgbVal = tile.getElevation();
     	    	Color color = Color.rgb(rgbVal, rgbVal, rgbVal);
     	    	gc.setFill(color); // should depend on tile's elevation

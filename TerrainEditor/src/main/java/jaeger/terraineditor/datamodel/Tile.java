@@ -3,6 +3,7 @@ package jaeger.terraineditor.datamodel;
 
 
 public class Tile {
+	
 	private int elevation;
 	private int row;
 	private int column;
