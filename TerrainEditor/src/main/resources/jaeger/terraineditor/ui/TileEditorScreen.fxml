@@ -8,6 +8,7 @@
 <?import javafx.scene.control.MenuBar?>
 <?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.control.Slider?>
+<?import javafx.scene.control.ToggleButton?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
@@ -19,6 +20,7 @@
             <VBox alignment="CENTER_LEFT" prefHeight="157.0" prefWidth="546.0" spacing="20.0" BorderPane.alignment="CENTER">
                 <children>
                   <CheckBox fx:id="showHeightCheckBox" mnemonicParsing="false" onAction="#showHeightAction" text="Show Tile Height" />
+                  <ToggleButton fx:id="switchViewButton" mnemonicParsing="false" onAction="#switchViewAction" text="Toogle View" />
                   <Label text="Adjust Tile Height:">
                      <font>
                         <Font name="System Bold" size="12.0" />

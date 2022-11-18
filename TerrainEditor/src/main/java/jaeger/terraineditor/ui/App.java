@@ -68,5 +68,10 @@ public class App extends Application {
 		App.terrainMap = map;
 	}
 
+	public static void switchToAlternate() {
+		App.setRoot("alternateViewScreen");	
+		
+	}
+
 
 }
