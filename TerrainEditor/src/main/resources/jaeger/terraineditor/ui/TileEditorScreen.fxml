@@ -2,32 +2,28 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.canvas.Canvas?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Menu?>
 <?import javafx.scene.control.MenuBar?>
 <?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.control.Slider?>
-<?import javafx.scene.control.ToggleButton?>
-<?import javafx.scene.control.ToggleGroup?>
 <?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
 <BorderPane xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="jaeger.terraineditor.ui.TileEditorController">
    <center>
       <BorderPane>
          <top>
-            <VBox alignment="CENTER" prefHeight="209.0" prefWidth="580.0" spacing="20.0" BorderPane.alignment="CENTER">
+            <VBox alignment="CENTER_LEFT" prefHeight="157.0" prefWidth="546.0" spacing="20.0" BorderPane.alignment="CENTER">
                 <children>
-                  <HBox alignment="TOP_CENTER" prefHeight="0.0" prefWidth="540.0" spacing="50.0">
-                     <children>
-                        <ToggleButton fx:id="editTileButton" mnemonicParsing="false" onAction="#editTileAction" text="Edit Tiles">
-                           <toggleGroup>
-                              <ToggleGroup fx:id="ToolButtonGroup" />
-                           </toggleGroup>
-                        </ToggleButton>
-                        <ToggleButton fx:id="showHeightButton" mnemonicParsing="false" onAction="#showHeightAction" text="Show Tile Height" toggleGroup="$ToolButtonGroup" />
-                     </children>
-                  </HBox>
+                  <CheckBox fx:id="showHeightCheckBox" mnemonicParsing="false" onAction="#showHeightAction" text="Show Tile Height" />
+                  <Label text="Adjust Tile Height:">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                  </Label>
                   <Slider fx:id="elevationSlider" max="255.0" showTickLabels="true" showTickMarks="true" />
                 </children>
                 <padding>
@@ -51,18 +47,14 @@
             <items>
               <MenuItem fx:id="openFileMenuItem" mnemonicParsing="false" onAction="#openFileAction" text=" Open File" />
                   <MenuItem fx:id="saveFileAsMenuItem" mnemonicParsing="false" onAction="#saveFileAsAction" text="Save File" />
-                  <MenuItem fx:id="showTileHeightMenuItem" mnemonicParsing="false" onAction="#showHeightAction" text="Show Tile Height" />
-                  <MenuItem fx:id="welcomeScreenMenuItem" mnemonicParsing="false" onAction="#switchToWelcome" text="Welcome Screen" />
+                  <MenuItem fx:id="quitMenuItem" mnemonicParsing="false" onAction="#quit" text="Quit" />
             </items>
           </Menu>
-          <Menu mnemonicParsing="false" text="Edit">
+          <Menu mnemonicParsing="false" text="Edit" />
+          <Menu mnemonicParsing="false" text="Navigate ">
             <items>
-              <MenuItem fx:id="editTilesMenuButton" mnemonicParsing="false" onAction="#editTileAction" text="Edit Tiles" />
-            </items>
-          </Menu>
-          <Menu mnemonicParsing="false" text="Help">
-            <items>
-              <MenuItem mnemonicParsing="false" text="About" />
+                  <MenuItem fx:id="WelcomeScreenMenuitem" mnemonicParsing="false" onAction="#switchToWelcome" text="Home " />
+              <MenuItem mnemonicParsing="false" onAction="#switchToAbout" text="About" />
             </items>
           </Menu>
         </menus>

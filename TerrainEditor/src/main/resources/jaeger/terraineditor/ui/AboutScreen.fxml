@@ -10,7 +10,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="405.0" prefWidth="597.0" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1" fx:controller="jaeger.terraineditor.ui.AboutScreenController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="405.0" prefWidth="597.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="jaeger.terraineditor.ui.AboutScreenController">
    <right>
       <ImageView fitHeight="191.0" fitWidth="267.0" pickOnBounds="true" preserveRatio="true" BorderPane.alignment="TOP_CENTER">
          <image>
@@ -33,7 +33,7 @@
                   <Font size="28.0" />
                </font>
             </Label>
-            <TextArea prefHeight="157.0" prefWidth="330.0" text="Git Ninja: Max Robertson&#10;&#10;SCRUM Master: Leandra Gottschalk&#10;&#10;Product Owner: Maya Conway&#10;&#10;QA Testing Maven: Logan Hansen&#10;&#10;--------&#10;Image credits:&#10;Jaeger Photo by Jerry Kirkhart on Flickr" />
+            <TextArea editable="false" prefHeight="157.0" prefWidth="330.0" text="Git Ninja: Max Robertson&#10;&#10;SCRUM Master: Leandra Gottschalk&#10;&#10;Product Owner: Maya Conway&#10;&#10;QA Testing Maven: Logan Hansen&#10;&#10;--------&#10;Image credits:&#10;Jaeger Photo by Jerry Kirkhart on Flickr" />
          </children>
       </VBox>
    </center>

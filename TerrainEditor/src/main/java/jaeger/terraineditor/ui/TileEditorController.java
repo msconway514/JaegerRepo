@@ -12,6 +12,7 @@ import com.google.gson.GsonBuilder;
 import jaeger.terraineditor.datamodel.TerrainMap;
 import jaeger.terraineditor.datamodel.TerrainMapIO;
 import jaeger.terraineditor.datamodel.Tile;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.canvas.Canvas;
@@ -19,6 +20,7 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.MenuItem;
 import javafx.scene.control.Slider;
@@ -32,6 +34,9 @@ public class TileEditorController {
 
     @FXML
     private ToggleGroup ToolButtonGroup;
+    
+    @FXML 
+    private CheckBox showHeightCheckBox; 
 
     @FXML
     private Slider elevationSlider;
@@ -39,25 +44,7 @@ public class TileEditorController {
     @FXML
     private Canvas tileGridCanvas;
     
-    @FXML 
-    private ToggleButton editTileButton; 
-    
-    @FXML
-    private Button openFileButton;
-    
-    @FXML
-    private Button saveFileAsButton;
-    
-    @FXML
-    private Button helpButton;
-    
-    @FXML 
-    private ToggleButton showHeightButton;
-    
-    //File menu items
-    @FXML
-    private MenuItem showTileHeightMenuItem;
-    
+    //File menu items   
     @FXML
     private MenuItem openFileMenuItem;
 
@@ -65,11 +52,16 @@ public class TileEditorController {
     private MenuItem saveFileAsMenuItem;
     
     @FXML
-    private MenuItem WelcomeScreenMenuItem;
+    private MenuItem quit;
     
-    //Edit menu items
-    @FXML
-    private MenuItem editTilesMenuButton;
+    //Navigation menu items 
+    @FXML 
+    private MenuItem WelcomeScreenMenuItem; 
+    
+    @FXML 
+    private MenuItem AboutMenuItem; 
+    
+    
     
     
     
@@ -77,7 +69,7 @@ public class TileEditorController {
     @FXML 
     private void initialize() {
     	App.getMainWindow().setTitle("Grid Editor");
-    	elevationSlider.setVisible(false);
+    	showHeightCheckBox.setVisible(true);
     	drawGridOnCanvas();	
     }
     
@@ -110,7 +102,7 @@ public class TileEditorController {
     	    	double y = tileSize * r;
     	    	gc.strokeRect(x, y, tileSize, tileSize);
     	    	gc.fillRect(x, y, tileSize, tileSize);
-    	    	if (showHeightButton.isSelected()) {
+    	    	if (showHeightCheckBox.isSelected()) {
     	    		if (elevation > 150) {
     	    			gc.setFill(Color.BLACK);
     	    		}
@@ -140,12 +132,8 @@ public class TileEditorController {
     
     @FXML
     void handleCanvasHover(MouseEvent event) {
-    	double x = event.getX();
-    	double y = event.getY();
-    	Tile tileToEdit = getTile(x, y);
-    	
-    	
-    	drawGridOnCanvas();
+
+//    	drawGridOnCanvas();
     }
     
     
@@ -177,6 +165,11 @@ public class TileEditorController {
     void showHeightAction(ActionEvent event) {
     	drawGridOnCanvas();
     }
+    
+    @FXML
+    void quit(ActionEvent event) {
+    	Platform.exit();
+    } 
     
     @FXML
     void saveFileAsAction(ActionEvent event) {
