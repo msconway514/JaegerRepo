@@ -33,5 +33,4 @@ public class Tile {
 		return column;
 	} 
 	
-	
 }

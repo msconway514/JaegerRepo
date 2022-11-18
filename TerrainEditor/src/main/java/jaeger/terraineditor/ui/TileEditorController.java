@@ -20,6 +20,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.MenuItem;
 import javafx.scene.control.Slider;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
@@ -52,7 +53,25 @@ public class TileEditorController {
     
     @FXML 
     private ToggleButton showHeightButton;
-   
+    
+    //File menu items
+    @FXML
+    private MenuItem showTileHeightMenuItem;
+    
+    @FXML
+    private MenuItem openFileMenuItem;
+
+    @FXML
+    private MenuItem saveFileAsMenuItem;
+    
+    @FXML
+    private MenuItem WelcomeScreenMenuItem;
+    
+    //Edit menu items
+    @FXML
+    private MenuItem editTilesMenuButton;
+    
+    
     
 
     @FXML 
@@ -76,14 +95,14 @@ public class TileEditorController {
     
     private void drawGridOnCanvas() {
     	TerrainMap map = App.getTerrainMap(); 
-    	GraphicsContext gc = tileGridCanvas.getGraphicsContext2D();  	
+    	GraphicsContext gc = tileGridCanvas.getGraphicsContext2D();  
     	double tileSize = getTileSize(); 
     
     	for (int r = 0; r < map.getNumRows(); r++) {
     		for (int c = 0; c < map.getNumColumns(); c++) {
     			Tile tile = map.getTileAt(r, c);
-    			
-    	    	gc.setStroke(Color.DARKSEAGREEN);
+    	    	int elevation = tile.getElevation();
+    	    	gc.setStroke(Color.BLACK);
     	    	int rgbVal = tile.getElevation();
     	    	Color color = Color.rgb(rgbVal, rgbVal, rgbVal);
     	    	gc.setFill(color); // should depend on tile's elevation
@@ -92,8 +111,13 @@ public class TileEditorController {
     	    	gc.strokeRect(x, y, tileSize, tileSize);
     	    	gc.fillRect(x, y, tileSize, tileSize);
     	    	if (showHeightButton.isSelected()) {
-    	    		gc.setFill(Color.RED);
-    	    		gc.fillText("" + tile.getElevation(), (x + tileSize/6), (y + tileSize/2));
+    	    		if (elevation > 150) {
+    	    			gc.setFill(Color.BLACK);
+    	    		}
+    	    		else { 
+    	    		gc.setFill(Color.WHITE);
+    	    		} 
+    	    		gc.fillText("" + elevation, (x + tileSize/6), (y + tileSize/2));
     	    	}
     		}    	
     	}
@@ -114,6 +138,17 @@ public class TileEditorController {
     	
     }
     
+    @FXML
+    void handleCanvasHover(MouseEvent event) {
+    	double x = event.getX();
+    	double y = event.getY();
+    	Tile tileToEdit = getTile(x, y);
+    	
+    	
+    	drawGridOnCanvas();
+    }
+    
+    
     private Tile getTile(double x, double y) {
     	double tileSize = getTileSize(); 
     	int colNum = (int) (x/tileSize);
@@ -125,6 +160,11 @@ public class TileEditorController {
     @FXML
     void switchToWelcome(ActionEvent event) {
     	App.switchToWelcome();
+    }
+    
+    @FXML
+    void switchToAbout(ActionEvent event) {
+    	App.switchToAbout();
     }
 
     @FXML

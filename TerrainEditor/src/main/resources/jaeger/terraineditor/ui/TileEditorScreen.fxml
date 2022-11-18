@@ -12,8 +12,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-
-<BorderPane xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1" fx:controller="jaeger.terraineditor.ui.TileEditorController">
+<BorderPane xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="jaeger.terraineditor.ui.TileEditorController">
    <center>
       <BorderPane>
          <top>
@@ -37,7 +36,7 @@
             </VBox>
          </top>
          <center>
-            <Canvas fx:id="tileGridCanvas" height="500.0" onMouseClicked="#handleCanvasClick" width="500.0" BorderPane.alignment="CENTER">
+            <Canvas fx:id="tileGridCanvas" height="500.0" onMouseClicked="#handleCanvasClick" onMouseMoved="#handleCanvasHover" width="500.0" BorderPane.alignment="CENTER">
                <BorderPane.margin>
                   <Insets bottom="20.0" left="40.0" right="40.0" />
                </BorderPane.margin>
@@ -50,14 +49,15 @@
         <menus>
           <Menu mnemonicParsing="false" text="File">
             <items>
-              <MenuItem mnemonicParsing="false" onAction="#openFileAction" text=" Open File" />
-                  <MenuItem mnemonicParsing="false" onAction="#saveFileAsAction" text="Save File" />
-                  <MenuItem mnemonicParsing="false" onAction="#switchToWelcome" text="Welcome Screen" />
+              <MenuItem fx:id="openFileMenuItem" mnemonicParsing="false" onAction="#openFileAction" text=" Open File" />
+                  <MenuItem fx:id="saveFileAsMenuItem" mnemonicParsing="false" onAction="#saveFileAsAction" text="Save File" />
+                  <MenuItem fx:id="showTileHeightMenuItem" mnemonicParsing="false" onAction="#showHeightAction" text="Show Tile Height" />
+                  <MenuItem fx:id="welcomeScreenMenuItem" mnemonicParsing="false" onAction="#switchToWelcome" text="Welcome Screen" />
             </items>
           </Menu>
           <Menu mnemonicParsing="false" text="Edit">
             <items>
-              <MenuItem mnemonicParsing="false" text="Delete" />
+              <MenuItem fx:id="editTilesMenuButton" mnemonicParsing="false" onAction="#editTileAction" text="Edit Tiles" />
             </items>
           </Menu>
           <Menu mnemonicParsing="false" text="Help">
