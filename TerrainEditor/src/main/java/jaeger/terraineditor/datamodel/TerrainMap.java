@@ -4,28 +4,28 @@ import java.util.Random;
 
 public class TerrainMap {
 	public final int DEFAULT_ELEVATION = 50;
-	public final int MAX_ELEVATION = 255; 
+	public final int MAX_ELEVATION = 255;
 
-	//private double tileSize; // for real world printing???
+	// private double tileSize; // for real world printing???
 	private int numRows;
 	private int numColumns;
-	
+
 	private Tile[][] tileArray;
 
 	public TerrainMap(int numRows, int numColumns) {
-		this.numRows= numRows;
-		this.numColumns = numColumns; 
+		this.numRows = numRows;
+		this.numColumns = numColumns;
 
-		this.tileArray = new Tile[numRows][numColumns]; 
-		fillArrayWithBlankTiles();		
+		this.tileArray = new Tile[numRows][numColumns];
+		fillArrayWithBlankTiles();
 	}
 
 	private void fillArrayWithBlankTiles() {
 		for (int rowIndex = 0; rowIndex < tileArray.length; rowIndex++) {
-			for(int columnIndex = 0; columnIndex < tileArray[rowIndex].length; columnIndex++) {
+			for (int columnIndex = 0; columnIndex < tileArray[rowIndex].length; columnIndex++) {
 				tileArray[rowIndex][columnIndex] = new Tile(rowIndex, columnIndex, DEFAULT_ELEVATION);
 			}
-		}		
+		}
 	}
 
 	public int getNumRows() {
@@ -48,20 +48,77 @@ public class TerrainMap {
 			return tileArray[row][column];
 		}
 	}
-	
-	public Tile[][] getTileArray(){
+
+	public Tile[][] getTileArray() {
 		return tileArray;
 	}
 
 	public void randomize() {
-    	Random randGen = new Random();
-    	for (int r = 0; r < this.getNumRows(); r++) {
+		Random randGen = new Random();
+		for (int r = 0; r < this.getNumRows(); r++) {
 			for (int c = 0; c < this.getNumColumns(); c++) {
 				Tile tile = this.getTileAt(r, c);
-				int elevation = randGen.nextInt(MAX_ELEVATION+1);
+				int elevation = randGen.nextInt(MAX_ELEVATION + 1);
 				tile.setElevation(elevation);
 			}
-    	}
+		}
+	}
+
+	public void smooth() {
+		for (int rowIndex = 0; rowIndex < this.getNumRows(); rowIndex++) {
+			for (int colIndex = 0; colIndex < this.getNumColumns(); colIndex++) {
+				int elevation = averageOfNearByTiles(rowIndex, colIndex);
+				Tile tile = this.getTileAt(rowIndex, colIndex);
+				tile.setElevation(elevation);
+
+			}
+		}
+	}
+
+	private int averageOfNearByTiles(int rowIndex, int colIndex) {
+		int numNeighbors = 1;
+		int numTotal = 0;
+		Tile mainTile = this.getTileAt(rowIndex, colIndex);
+		numTotal += mainTile.getElevation();
+		for (int count = -1; count < 2; count++) {
+			if (isboxInCanvas(rowIndex - 1, count + colIndex)) {
+				Tile tempTile = this.getTileAt(rowIndex - 1, count + colIndex);
+				numTotal += tempTile.getElevation();
+				numNeighbors++;
+			}
+		}
+		for (int count = -1; count < 2; count = count + 2) {
+			if (isboxInCanvas(rowIndex, colIndex + count)) {
+				Tile tempTile = this.getTileAt(rowIndex, colIndex + count);
+				numTotal += tempTile.getElevation();
+				numNeighbors++;
+			}
+		}
+		for (int count = -1; count < 2; count++) {
+			if (isboxInCanvas(rowIndex + 1, colIndex + count)) {
+				Tile tempTile = this.getTileAt(rowIndex + 1, colIndex + count);
+				numTotal += tempTile.getElevation();
+				numNeighbors++;
+			}
+		}
+		int returnTotal = Math.round(numTotal / numNeighbors);
+		if (returnTotal > 255) {
+			return 255;
+		} else if (returnTotal < 0) {
+			return 0;
+		} else {
+			return returnTotal;
+		}
+	}
+
+	private boolean isboxInCanvas(int rowIndex, int colIndex) {
+		if ((rowIndex < 0) || (rowIndex >= this.getNumRows())) {
+			return false;
+		} else if ((colIndex < 0) || (colIndex >= this.numColumns)) {
+			return false;
+		} else {
+			return true;
+		}
 	}
 
 }

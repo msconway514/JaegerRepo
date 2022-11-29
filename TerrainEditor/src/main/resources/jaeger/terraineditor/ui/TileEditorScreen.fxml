@@ -15,7 +15,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1" fx:controller="jaeger.terraineditor.ui.TileEditorController">
+<BorderPane xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="jaeger.terraineditor.ui.TileEditorController">
    <center>
       <BorderPane>
          <top>
@@ -69,13 +69,16 @@
         <menus>
           <Menu mnemonicParsing="false" text="File">
             <items>
-                  <MenuItem fx:id="randomizeMenuItem" mnemonicParsing="false" onAction="#randomizeAction" text="Randomize" />
               <MenuItem fx:id="openFileMenuItem" mnemonicParsing="false" onAction="#openFileAction" text=" Open File" />
                   <MenuItem fx:id="saveFileAsMenuItem" mnemonicParsing="false" onAction="#saveFileAsAction" text="Save File" />
                   <MenuItem fx:id="quitMenuItem" mnemonicParsing="false" onAction="#quit" text="Quit" />
             </items>
           </Menu>
-          <Menu mnemonicParsing="false" text="Edit" />
+          <Menu mnemonicParsing="false" text="Edit">
+               <items>
+                  <MenuItem fx:id="randomizeMenuItem" mnemonicParsing="false" onAction="#randomizeAction" text="Randomize" />
+                  <MenuItem fx:id="smoothEditButton" mnemonicParsing="false" onAction="#smoothAction" text="Smooth" />
+               </items></Menu>
           <Menu mnemonicParsing="false" text="Navigate ">
             <items>
                   <MenuItem fx:id="WelcomeScreenMenuitem" mnemonicParsing="false" onAction="#switchToWelcome" text="Home " />

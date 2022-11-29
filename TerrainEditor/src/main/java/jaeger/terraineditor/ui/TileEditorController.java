@@ -46,8 +46,6 @@ public class TileEditorController {
 
 	//File menu items   
 
-    @FXML
-    private MenuItem randomizeMenuItem;
     
 	@FXML
 	private MenuItem openFileMenuItem;
@@ -58,6 +56,15 @@ public class TileEditorController {
 	@FXML
 	private MenuItem quit;
 
+	// Edit menu items
+
+    @FXML
+    private MenuItem randomizeMenuItem;
+	
+	@FXML
+    private MenuItem smoothEditButton;
+
+	
 	//Navigation menu items 
 	@FXML 
 	private MenuItem WelcomeScreenMenuItem; 
@@ -154,6 +161,14 @@ public class TileEditorController {
     	map.randomize();
     	drawGridOnCanvas();
     }
+    
+    @FXML
+    void smoothAction(ActionEvent event) {
+    	TerrainMap map = App.getTerrainMap();
+    	map.smooth();
+    	drawGridOnCanvas();
+    }
+
 
 	@FXML
 	void saveFileAsAction(ActionEvent event) {
