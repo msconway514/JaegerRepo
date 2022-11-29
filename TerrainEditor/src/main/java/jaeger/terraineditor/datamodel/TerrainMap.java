@@ -1,5 +1,7 @@
 package jaeger.terraineditor.datamodel;
 
+import java.util.Random;
+
 public class TerrainMap {
 	public final int DEFAULT_ELEVATION = 50;
 	public final int MAX_ELEVATION = 255; 
@@ -34,12 +36,32 @@ public class TerrainMap {
 		return numColumns;
 	}
 
+	/**
+	 * @param row
+	 * @param column
+	 * @return the Tile at row,column, OR null if row/column are out of range
+	 */
 	public Tile getTileAt(int row, int column) {
-		return tileArray[row][column];
+		if (row < 0 || row >= numRows || column < 0 || column >= numColumns) {
+			return null;
+		} else {
+			return tileArray[row][column];
+		}
 	}
 	
 	public Tile[][] getTileArray(){
 		return tileArray;
+	}
+
+	public void randomize() {
+    	Random randGen = new Random();
+    	for (int r = 0; r < this.getNumRows(); r++) {
+			for (int c = 0; c < this.getNumColumns(); c++) {
+				Tile tile = this.getTileAt(r, c);
+				int elevation = randGen.nextInt(MAX_ELEVATION+1);
+				tile.setElevation(elevation);
+			}
+    	}
 	}
 
 }

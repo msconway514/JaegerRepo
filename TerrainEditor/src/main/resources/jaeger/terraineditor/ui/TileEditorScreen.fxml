@@ -9,7 +9,9 @@
 <?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.control.Slider?>
 <?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
@@ -17,24 +19,44 @@
    <center>
       <BorderPane>
          <top>
-            <VBox alignment="CENTER_LEFT" prefHeight="157.0" prefWidth="546.0" spacing="20.0" BorderPane.alignment="CENTER">
+            <VBox alignment="CENTER_LEFT" spacing="20.0" BorderPane.alignment="CENTER">
                 <children>
-                  <CheckBox fx:id="showHeightCheckBox" mnemonicParsing="false" onAction="#showHeightAction" text="Show Tile Height" />
-                  <ToggleButton fx:id="switchViewButton" mnemonicParsing="false" onAction="#switchViewAction" text="Toggle View" />
-                  <Label text="Adjust Tile Height:">
-                     <font>
-                        <Font name="System Bold" size="12.0" />
-                     </font>
-                  </Label>
-                  <Slider fx:id="elevationSlider" max="255.0" showTickLabels="true" showTickMarks="true" />
+                  <HBox alignment="CENTER_LEFT" spacing="20.0">
+                     <children>
+                        <Label text="Tools:" />
+                        <ToggleButton fx:id="toolButtonHeightPen" mnemonicParsing="false" onAction="#activateToolHeightPen" selected="true" text="Height Pen">
+                           <toggleGroup>
+                              <ToggleGroup fx:id="toolButtonToggleGroup" />
+                           </toggleGroup>
+                        </ToggleButton>
+                        <ToggleButton fx:id="toolButtonSelect" mnemonicParsing="false" onAction="#activateToolSelect" text="Select" toggleGroup="$toolButtonToggleGroup" />
+                     </children>
+                  </HBox>
+                  <HBox spacing="20.0">
+                     <children>
+                        <Label text="Adjust Tile Height:">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font>
+                        </Label>
+                        <Slider fx:id="elevationSlider" max="255.0" showTickLabels="true" showTickMarks="true" HBox.hgrow="ALWAYS">
+                           <HBox.margin>
+                              <Insets />
+                           </HBox.margin>
+                        </Slider>
+                     </children>
+                  </HBox>
                 </children>
                 <padding>
-                    <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                    <Insets left="20.0" right="20.0" />
                 </padding>
+               <BorderPane.margin>
+                  <Insets top="10.0" />
+               </BorderPane.margin>
             </VBox>
          </top>
          <center>
-            <Canvas fx:id="tileGridCanvas" height="500.0" onMouseClicked="#handleCanvasClick" onMouseDragged="#handleCanvasDrag" onMouseMoved="#handleCanvasHover" width="500.0" BorderPane.alignment="CENTER">
+            <Canvas fx:id="tileGridCanvas" height="500.0" onMouseDragged="#handleCanvasDrag" onMouseMoved="#handleCanvasHover" onMousePressed="#handleCanvasMousePress" onMouseReleased="#handleCanvasMouseRelease" width="500.0" BorderPane.alignment="CENTER">
                <BorderPane.margin>
                   <Insets bottom="20.0" left="40.0" right="40.0" />
                </BorderPane.margin>
@@ -63,4 +85,16 @@
         </menus>
       </MenuBar>
    </top>
+   <bottom>
+      <HBox spacing="20.0" BorderPane.alignment="CENTER">
+         <children>
+            <CheckBox fx:id="showHeightCheckBox" mnemonicParsing="false" onAction="#showHeightAction" text="Show Tile Height" />
+            <ToggleButton fx:id="switchViewButton" mnemonicParsing="false" onAction="#switchViewAction" text="Toggle View">
+               <HBox.margin>
+                  <Insets />
+               </HBox.margin>
+            </ToggleButton>
+         </children>
+      </HBox>
+   </bottom>
 </BorderPane>

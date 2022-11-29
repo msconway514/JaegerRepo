@@ -2,12 +2,7 @@ package jaeger.terraineditor.ui;
 
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.io.FileWriter;
 import java.io.IOException;
-import java.util.Random;
-
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
 
 import jaeger.terraineditor.datamodel.TerrainMap;
 import jaeger.terraineditor.datamodel.TerrainMapIO;
@@ -19,14 +14,11 @@ import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
-import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
-import javafx.scene.control.Label;
 import javafx.scene.control.MenuItem;
 import javafx.scene.control.Slider;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
-import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.paint.Color;
 import javafx.stage.FileChooser;
@@ -34,6 +26,8 @@ import javafx.stage.FileChooser;
 public class TileEditorController {
 
 	private Tile hoverTile;
+
+    private CanvasMapEditor canvasMapEditor;  
 
 	@FXML
 	private ToggleGroup ToolButtonGroup;
@@ -71,7 +65,15 @@ public class TileEditorController {
 	@FXML 
 	private MenuItem AboutMenuItem; 
 
+    @FXML
+    private ToggleButton toolButtonHeightPen;
 
+    @FXML
+    private ToggleButton toolButtonSelect;
+
+    @FXML
+    private ToggleGroup toolButtonToggleGroup;
+	
 
 	//FXML initializer and event handlers
 
@@ -80,11 +82,33 @@ public class TileEditorController {
 		App.getMainWindow().setTitle("Grid Editor");
 		showHeightCheckBox.setVisible(true);
 		drawGridOnCanvas();	
+		canvasMapEditor = new CanvasMapEditor(new HeightPenMouseTool());
+	}
+
+    @FXML
+    void activateToolHeightPen(ActionEvent event) {
+		canvasMapEditor.setCurrentTool(new HeightPenMouseTool());
+    }
+
+    @FXML
+    void activateToolSelect(ActionEvent event) {
+		canvasMapEditor.setCurrentTool(new SelectMouseTool());
+    }
+	
+	@FXML
+	void switchViewAction(ActionEvent event) {
+		App.switchToAlternate();
+
 	}
 
 	@FXML
-	void handleCanvasClick(MouseEvent event) {
+	void handleCanvasMousePress(MouseEvent event) {
 		generalCanvasInteraction(event); 
+	}
+
+	@FXML
+	void handleCanvasMouseRelease(MouseEvent event) {
+		 
 	}
 
 	@FXML
@@ -94,18 +118,14 @@ public class TileEditorController {
 	}
 
 	@FXML
-	void switchViewAction(ActionEvent event) {
-		App.switchToAlternate();
-
-	}
-
-	@FXML
 	void handleCanvasHover(MouseEvent event) {
 		double x = event.getX();
 		double y = event.getY();
 		Tile tileToEdit = getTile(x, y);
-		hoverTile = tileToEdit; 
-		drawGridOnCanvas();
+		if (tileToEdit != null) {
+			hoverTile = tileToEdit; 
+			drawGridOnCanvas();
+		}
 	}
 
 	@FXML
@@ -116,12 +136,6 @@ public class TileEditorController {
 	@FXML
 	void switchToAbout(ActionEvent event) {
 		App.switchToAbout();
-	}
-
-	@FXML
-	void editTileAction(ActionEvent event) {
-		elevationSlider.setVisible(true);
-
 	}
 
 	@FXML 
@@ -136,15 +150,8 @@ public class TileEditorController {
 	
     @FXML
     void randomizeAction(ActionEvent event) {
-    	TerrainMap map = App.getTerrainMap(); 
-    	Random randGen = new Random();
-    	for (int r = 0; r < map.getNumRows(); r++) {
-			for (int c = 0; c < map.getNumColumns(); c++) {
-				Tile tile = map.getTileAt(r, c);
-				int elevation = randGen.nextInt(256);
-				tile.setElevation(elevation);
-			}
-    	}	
+    	TerrainMap map = App.getTerrainMap();
+    	map.randomize();
     	drawGridOnCanvas();
     }
 
@@ -207,8 +214,8 @@ public class TileEditorController {
 				gc.setFill(color); // should depend on tile's elevation
 				double x = tileSize * c;
 				double y = tileSize * r;
-				gc.strokeRect(x, y, tileSize, tileSize);
-				gc.fillRect(x, y, tileSize, tileSize);
+				gc.strokeRect(x, y, tileSize-1, tileSize-1);
+				gc.fillRect(x, y, tileSize-1, tileSize-1);
 				if (showHeightCheckBox.isSelected()) {
 					if (elevation > 150) {
 						gc.setFill(Color.BLACK);
