@@ -4,7 +4,7 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileWriter;
 import java.io.IOException;
-
+import java.util.Random;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -51,6 +51,10 @@ public class TileEditorController {
 	private Canvas tileGridCanvas;
 
 	//File menu items   
+
+    @FXML
+    private MenuItem randomizeMenuItem;
+    
 	@FXML
 	private MenuItem openFileMenuItem;
 
@@ -129,6 +133,20 @@ public class TileEditorController {
 	void quit(ActionEvent event) {
 		Platform.exit();
 	} 
+	
+    @FXML
+    void randomizeAction(ActionEvent event) {
+    	TerrainMap map = App.getTerrainMap(); 
+    	Random randGen = new Random();
+    	for (int r = 0; r < map.getNumRows(); r++) {
+			for (int c = 0; c < map.getNumColumns(); c++) {
+				Tile tile = map.getTileAt(r, c);
+				int elevation = randGen.nextInt(256);
+				tile.setElevation(elevation);
+			}
+    	}	
+    	drawGridOnCanvas();
+    }
 
 	@FXML
 	void saveFileAsAction(ActionEvent event) {
@@ -182,7 +200,7 @@ public class TileEditorController {
 					gc.setStroke(Color.RED); 
 				}
 				else { 
-					gc.setStroke(Color.BLACK);
+					gc.setStroke(Color.FORESTGREEN);
 				} 
 				int rgbVal = tile.getElevation();
 				Color color = Color.rgb(rgbVal, rgbVal, rgbVal);
