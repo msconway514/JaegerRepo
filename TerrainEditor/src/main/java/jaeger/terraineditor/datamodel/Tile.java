@@ -8,7 +8,6 @@ public class Tile {
 	private int row;
 	private int column;
 	
-
 	
 	public Tile(int row, int column, int elevation) {		
 		this.elevation = elevation;
@@ -23,8 +22,6 @@ public class Tile {
 	public void setElevation(int elevation) {
 		this.elevation = elevation;
 	}
-	
-
 
 	public int getRow() {
 		return row;

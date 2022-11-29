@@ -34,11 +34,9 @@ public class App extends Application {
 	}
 	
 	public static void switchToAbout() {
-        //App.setRoot("AboutScreen");
         Stage instructions = new Stage();
 		try {
 			BorderPane root = (BorderPane) loadFXML("AboutScreen");
-			//BorderPane root = (BorderPane) loader.load();
 			Scene scene = new Scene(root, root.getPrefWidth(), root.getPrefHeight());
 			instructions.setTitle("About Screen");
 			instructions.setScene(scene);
