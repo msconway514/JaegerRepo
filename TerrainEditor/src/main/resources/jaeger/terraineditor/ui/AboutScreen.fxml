@@ -1,52 +1,44 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="500.0" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1" fx:controller="jaeger.terraineditor.ui.AboutScreenController">
+   <top>
+      <Label text=" Team Jaeger" BorderPane.alignment="CENTER">
+         <font>
+            <Font size="28.0" />
+         </font>
+         <graphic>
+            <ImageView fitHeight="176.0" fitWidth="324.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@jaeger.jpg" />
+               </image>
+            </ImageView>
+         </graphic>
+      </Label>
+   </top>
+   <bottom>
+      <Button fx:id="exitButton" alignment="BOTTOM_LEFT" contentDisplay="BOTTOM" mnemonicParsing="false" onAction="#exitAboutScreen" text="EXIT" BorderPane.alignment="CENTER">
+         <BorderPane.margin>
+            <Insets bottom="10.0" />
+         </BorderPane.margin>
+      </Button>
+   </bottom>
    <right>
-      <ImageView fitHeight="191.0" fitWidth="267.0" pickOnBounds="true" preserveRatio="true" BorderPane.alignment="TOP_CENTER">
+      <ImageView fitHeight="191.0" fitWidth="267.0" pickOnBounds="true" preserveRatio="true" BorderPane.alignment="CENTER">
          <image>
             <Image url="@team.jpg" />
          </image>
       </ImageView>
    </right>
-   <bottom>
-      <ImageView fitHeight="176.0" fitWidth="324.0" pickOnBounds="true" preserveRatio="true" BorderPane.alignment="CENTER_RIGHT">
-         <image>
-            <Image url="@jaeger.jpg" />
-         </image>
-      </ImageView>
-   </bottom>
-   <center>
-      <VBox prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
-         <children>
-            <Label text=" Team Jaeger">
-               <font>
-                  <Font size="28.0" />
-               </font>
-            </Label>
-            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Git Ninja: Max Robertson          SCRUM Master: Leandra Gottschalk Product Owner: Maya Conway         QA Testing Maven: Logan Hansen    --------Image credits: Jaeger Photo by Jerry Kirkhart on Flickr" wrappingWidth="200.0" />
-         </children>
-      </VBox>
-   </center>
-   <top>
-      <HBox prefHeight="100.0" prefWidth="200.0" BorderPane.alignment="CENTER">
-         <children>
-            <Button fx:id="welcomeScreenButton" alignment="BOTTOM_LEFT" contentDisplay="BOTTOM" mnemonicParsing="false" onAction="#switchToWelcome" text="Back to Welcome" />
-            <Label alignment="CENTER" contentDisplay="CENTER" text="About Page">
-               <font>
-                  <Font name="Chalkboard SE Light" size="35.0" />
-               </font>
-            </Label>
-         </children>
-      </HBox>
-   </top>
+   <left>
+      <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Git Ninja: Max Robertson          SCRUM Master: Leandra Gottschalk Product Owner: Maya Conway         QA Testing Maven: Logan Hansen    --------Image credits: Jaeger Photo by Jerry Kirkhart on Flickr" textAlignment="CENTER" wrappingWidth="200.0" BorderPane.alignment="CENTER" />
+   </left>
 </BorderPane>

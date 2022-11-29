@@ -4,6 +4,8 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -28,11 +30,22 @@ public class App extends Application {
     }
     
 	public static void switchToWelcome() {
-        App.setRoot("WelcomeScreen");		
+        App.setRoot("WelcomeScreen");
 	}
 	
 	public static void switchToAbout() {
-        App.setRoot("AboutScreen");		
+        //App.setRoot("AboutScreen");
+        Stage instructions = new Stage();
+		try {
+			BorderPane root = (BorderPane) loadFXML("AboutScreen");
+			//BorderPane root = (BorderPane) loader.load();
+			Scene scene = new Scene(root, root.getPrefWidth(), root.getPrefHeight());
+			instructions.setTitle("About Screen");
+			instructions.setScene(scene);
+			instructions.show();
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 	}
 	
 	public static void switchToTileEditor() {

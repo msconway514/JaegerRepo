@@ -95,6 +95,9 @@
                </HBox.margin>
             </ToggleButton>
          </children>
+         <BorderPane.margin>
+            <Insets bottom="20.0" left="20.0" />
+         </BorderPane.margin>
       </HBox>
    </bottom>
 </BorderPane>

@@ -7,11 +7,11 @@ import javafx.scene.control.Button;
 public class AboutScreenController {
 	
 	@FXML
-    private Button welcomeScreenButton;
+    private Button exitButton;
 	
 	@FXML
-    void switchToWelcome(ActionEvent event) {
-    	App.switchToWelcome();
+    void exitAboutScreen(ActionEvent event) {
+		exitButton.getScene().getWindow().hide();
     }
 	
 }
