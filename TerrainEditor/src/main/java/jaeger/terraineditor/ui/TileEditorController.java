@@ -14,6 +14,7 @@ import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.MenuItem;
 import javafx.scene.control.Slider;
@@ -27,13 +28,13 @@ public class TileEditorController {
 
 	private Tile hoverTile;
 
-    private CanvasMapEditor canvasMapEditor;  
+	private CanvasMapEditor canvasMapEditor;
 
 	@FXML
 	private ToggleGroup ToolButtonGroup;
 
-	@FXML 
-	private CheckBox showHeightCheckBox; 
+	@FXML
+	private CheckBox showHeightCheckBox;
 
 	@FXML
 	private ToggleButton switchViewButton;
@@ -44,9 +45,11 @@ public class TileEditorController {
 	@FXML
 	private Canvas tileGridCanvas;
 
-	//File menu items   
+	@FXML
+	private Button exportButton;
 
-    
+	// File menu items
+
 	@FXML
 	private MenuItem openFileMenuItem;
 
@@ -58,50 +61,48 @@ public class TileEditorController {
 
 	// Edit menu items
 
-    @FXML
-    private MenuItem randomizeMenuItem;
-	
 	@FXML
-    private MenuItem smoothEditButton;
+	private MenuItem randomizeMenuItem;
 
-	
-	//Navigation menu items 
-	@FXML 
-	private MenuItem WelcomeScreenMenuItem; 
+	@FXML
+	private MenuItem smoothEditButton;
 
-	@FXML 
-	private MenuItem AboutMenuItem; 
+	// Navigation menu items
+	@FXML
+	private MenuItem WelcomeScreenMenuItem;
 
-    @FXML
-    private ToggleButton toolButtonHeightPen;
+	@FXML
+	private MenuItem AboutMenuItem;
 
-    @FXML
-    private ToggleButton toolButtonSelect;
+	@FXML
+	private ToggleButton toolButtonHeightPen;
 
-    @FXML
-    private ToggleGroup toolButtonToggleGroup;
-	
+	@FXML
+	private ToggleButton toolButtonSelect;
 
-	//FXML initializer and event handlers
+	@FXML
+	private ToggleGroup toolButtonToggleGroup;
 
-	@FXML 
+	// FXML initializer and event handlers
+
+	@FXML
 	private void initialize() {
 		App.getMainWindow().setTitle("Grid Editor");
 		showHeightCheckBox.setVisible(true);
-		drawGridOnCanvas();	
+		drawGridOnCanvas();
 		canvasMapEditor = new CanvasMapEditor(new HeightPenMouseTool());
 	}
 
-    @FXML
-    void activateToolHeightPen(ActionEvent event) {
+	@FXML
+	void activateToolHeightPen(ActionEvent event) {
 		canvasMapEditor.setCurrentTool(new HeightPenMouseTool());
-    }
+	}
 
-    @FXML
-    void activateToolSelect(ActionEvent event) {
+	@FXML
+	void activateToolSelect(ActionEvent event) {
 		canvasMapEditor.setCurrentTool(new SelectMouseTool());
-    }
-	
+	}
+
 	@FXML
 	void switchViewAction(ActionEvent event) {
 		App.switchToAlternate();
@@ -110,17 +111,17 @@ public class TileEditorController {
 
 	@FXML
 	void handleCanvasMousePress(MouseEvent event) {
-		generalCanvasInteraction(event); 
+		generalCanvasInteraction(event);
 	}
 
 	@FXML
 	void handleCanvasMouseRelease(MouseEvent event) {
-		 
+
 	}
 
 	@FXML
 	void handleCanvasDrag(MouseEvent event) {
-		generalCanvasInteraction(event); 
+		generalCanvasInteraction(event);
 
 	}
 
@@ -130,7 +131,7 @@ public class TileEditorController {
 		double y = event.getY();
 		Tile tileToEdit = getTile(x, y);
 		if (tileToEdit != null) {
-			hoverTile = tileToEdit; 
+			hoverTile = tileToEdit;
 			drawGridOnCanvas();
 		}
 	}
@@ -145,7 +146,7 @@ public class TileEditorController {
 		App.switchToAbout();
 	}
 
-	@FXML 
+	@FXML
 	void showHeightAction(ActionEvent event) {
 		drawGridOnCanvas();
 	}
@@ -153,27 +154,27 @@ public class TileEditorController {
 	@FXML
 	void quit(ActionEvent event) {
 		Platform.exit();
-	} 
-	
-    @FXML
-    void randomizeAction(ActionEvent event) {
-    	TerrainMap map = App.getTerrainMap();
-    	map.randomize();
-    	drawGridOnCanvas();
-    }
-    
-    @FXML
-    void smoothAction(ActionEvent event) {
-    	TerrainMap map = App.getTerrainMap();
-    	map.smooth();
-    	drawGridOnCanvas();
-    }
+	}
 
+	@FXML
+	void randomizeAction(ActionEvent event) {
+		TerrainMap map = App.getTerrainMap();
+		map.randomize();
+		drawGridOnCanvas();
+	}
+
+	@FXML
+	void smoothAction(ActionEvent event) {
+		TerrainMap map = App.getTerrainMap();
+		map.smooth();
+		drawGridOnCanvas();
+	}
 
 	@FXML
 	void saveFileAsAction(ActionEvent event) {
 		FileChooser saveChooser = new FileChooser();
-		FileChooser.ExtensionFilter extFilter = new FileChooser.ExtensionFilter("Terrain Maps (*.terrainmap)", "*.terrainmap");
+		FileChooser.ExtensionFilter extFilter = new FileChooser.ExtensionFilter("Terrain Maps (*.terrainmap)",
+				"*.terrainmap");
 		saveChooser.getExtensionFilters().add(extFilter);
 		File outputFile = saveChooser.showSaveDialog(App.getMainWindow());
 		if (outputFile != null) {
@@ -181,7 +182,7 @@ public class TileEditorController {
 			try {
 				TerrainMapIO.saveTerrainMapAsJSONFile(map, outputFile);
 			} catch (IOException ex) {
-				new Alert(AlertType.ERROR, "An I/O error occurred while trying to save this file.").showAndWait();			
+				new Alert(AlertType.ERROR, "An I/O error occurred while trying to save this file.").showAndWait();
 			}
 		}
 	}
@@ -189,58 +190,55 @@ public class TileEditorController {
 	@FXML
 	void openFileAction(ActionEvent event) {
 		FileChooser openChooser = new FileChooser();
-		FileChooser.ExtensionFilter extFilter = new FileChooser.ExtensionFilter("Terrain Map (*.terrainmap)", "*.terrainmap");
+		FileChooser.ExtensionFilter extFilter = new FileChooser.ExtensionFilter("Terrain Map (*.terrainmap)",
+				"*.terrainmap");
 		openChooser.getExtensionFilters().add(extFilter);
 		File inputFile = openChooser.showOpenDialog(App.getMainWindow());
 		if (inputFile != null) {
 			try {
 				TerrainMap map = TerrainMapIO.loadTerrainMapCollectionFromJSONFile(inputFile);
-				App.setTerrainMap(map); //Check if matches with tile array in terrain map
+				App.setTerrainMap(map); // Check if matches with tile array in terrain map
 				drawGridOnCanvas();
-			}
-			catch (FileNotFoundException ex) {
+			} catch (FileNotFoundException ex) {
 				new Alert(AlertType.ERROR, "The file you tried to open could not be found.").showAndWait();
-			}
-			catch (IOException ex) {
+			} catch (IOException ex) {
 				new Alert(AlertType.ERROR, "The file you tried to open could not be found.").showAndWait();
 			}
 		}
 	}
 
-	//Private helper methods for FXML event handlers
+	// Private helper methods for FXML event handlers
 
 	private void drawGridOnCanvas() {
-		TerrainMap map = App.getTerrainMap(); 
-		GraphicsContext gc = tileGridCanvas.getGraphicsContext2D();  
-		double tileSize = getTileSize(); 
+		TerrainMap map = App.getTerrainMap();
+		GraphicsContext gc = tileGridCanvas.getGraphicsContext2D();
+		double tileSize = getTileSize();
 
 		for (int r = 0; r < map.getNumRows(); r++) {
 			for (int c = 0; c < map.getNumColumns(); c++) {
 				Tile tile = map.getTileAt(r, c);
 				int elevation = tile.getElevation();
-				if (tile.equals(hoverTile)){ 
-					gc.setStroke(Color.RED); 
-				}
-				else { 
+				if (tile.equals(hoverTile)) {
+					gc.setStroke(Color.RED);
+				} else {
 					gc.setStroke(Color.FORESTGREEN);
-				} 
+				}
 				int rgbVal = tile.getElevation();
 				Color color = Color.rgb(rgbVal, rgbVal, rgbVal);
 				gc.setFill(color); // should depend on tile's elevation
 				double x = tileSize * c;
 				double y = tileSize * r;
-				gc.strokeRect(x, y, tileSize-1, tileSize-1);
-				gc.fillRect(x, y, tileSize-1, tileSize-1);
+				gc.strokeRect(x, y, tileSize - 1, tileSize - 1);
+				gc.fillRect(x, y, tileSize - 1, tileSize - 1);
 				if (showHeightCheckBox.isSelected()) {
 					if (elevation > 150) {
 						gc.setFill(Color.BLACK);
-					}
-					else { 
+					} else {
 						gc.setFill(Color.WHITE);
-					} 
-					gc.fillText("" + elevation, (x + tileSize/6), (y + tileSize/2));
+					}
+					gc.fillText("" + elevation, (x + tileSize / 6), (y + tileSize / 2));
 				}
-			}    	
+			}
 		}
 
 	}
@@ -250,28 +248,26 @@ public class TileEditorController {
 		double x = event.getX();
 		double y = event.getY();
 		Tile tileToEdit = getTile(x, y);
-		tileToEdit.setElevation((int)elevationSlider.getValue());
+		tileToEdit.setElevation((int) elevationSlider.getValue());
 		drawGridOnCanvas();
 	}
 
 	private Tile getTile(double x, double y) {
-		double tileSize = getTileSize(); 
-		int colNum = (int) (x/tileSize);
-		int rowNum = (int) (y/tileSize);
+		double tileSize = getTileSize();
+		int colNum = (int) (x / tileSize);
+		int rowNum = (int) (y / tileSize);
 		return App.getTerrainMap().getTileAt(rowNum, colNum);
 	}
 
-	private double getTileSize() { 
-		TerrainMap map = App.getTerrainMap(); 
+	private double getTileSize() {
+		TerrainMap map = App.getTerrainMap();
 		double canvasWidth = tileGridCanvas.getWidth();
 		double canvasHeight = tileGridCanvas.getHeight();
 		double tileSizeW = canvasWidth / map.getNumColumns();
 		double tileSizeH = canvasHeight / map.getNumRows();
-		double tileSize = Math.min(tileSizeW, tileSizeH); 
-		return tileSize; 
+		double tileSize = Math.min(tileSizeW, tileSizeH);
+		return tileSize;
 
 	}
-	
-
 
 }
