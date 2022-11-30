@@ -32,10 +32,20 @@ public class OBJExporter {
 				System.out.printf("%d v %d %d %d\n", vertNum+1, collumnNum+1, rowNum, MIN_ELEVATION);
 				System.out.printf("%d v %d %d %d\n", vertNum+1, collumnNum+1, rowNum+1, MIN_ELEVATION);
 				System.out.printf("%d v %d %d %d\n", vertNum+1, collumnNum+1, rowNum+1, elevation);
+				
+				System.out.println();
+				//Faces
+				System.out.printf("f %d %d %d %d\n", 8*tileNum+4, 8*tileNum+3, 8*tileNum+2, 8*tileNum+1);
+				System.out.printf("f %d %d %d %d\n", 8*tileNum+2, 8*tileNum+6, 8*tileNum+5, 8*tileNum+1);
+				System.out.printf("f %d %d %d %d\n", 8*tileNum+3, 8*tileNum+7, 8*tileNum+6, 8*tileNum+2);
+				System.out.printf("f %d %d %d %d\n", 8*tileNum+8, 8*tileNum+7, 8*tileNum+3, 8*tileNum+4);
+				System.out.printf("f %d %d %d %d\n", 8*tileNum+5, 8*tileNum+8, 8*tileNum+4, 8*tileNum+1);
+				System.out.printf("f %d %d %d %d\n", 8*tileNum+6, 8*tileNum+7, 8*tileNum+8, 8*tileNum+5);
+				System.out.println();
+				
 				vertNum+=8;;	
 				tileNum++;
 				collumnNum++;
-				
 			}
 			rowNum++;
 		}
