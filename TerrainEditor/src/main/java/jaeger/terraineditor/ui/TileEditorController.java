@@ -4,6 +4,7 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 
+import jaeger.terraineditor.datamodel.OBJExporter;
 import jaeger.terraineditor.datamodel.TerrainMap;
 import jaeger.terraineditor.datamodel.TerrainMapIO;
 import jaeger.terraineditor.datamodel.Tile;
@@ -206,6 +207,24 @@ public class TileEditorController {
 			}
 		}
 	}
+	
+    @FXML
+    void saveActionOBJ(ActionEvent event) throws IOException {
+    	FileChooser saveChooser = new FileChooser();
+		FileChooser.ExtensionFilter extFilter = new FileChooser.ExtensionFilter("Terrain Object (*.obj)",
+				"*.obj");
+		saveChooser.getExtensionFilters().add(extFilter);
+		File outputFile = saveChooser.showSaveDialog(App.getMainWindow());
+		if (outputFile != null) {
+			TerrainMap map = App.getTerrainMap();
+			try {
+				OBJExporter.exportAsOBJ(map, outputFile);
+			} catch (IOException ex) {
+				new Alert(AlertType.ERROR, "An I/O error occurred while trying to save this file.").showAndWait();
+			}
+		}
+    	
+    }
 
 	// Private helper methods for FXML event handlers
 

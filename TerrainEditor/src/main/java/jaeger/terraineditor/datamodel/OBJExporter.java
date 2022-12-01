@@ -1,12 +1,18 @@
 package jaeger.terraineditor.datamodel;
 
 import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
+
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 
 
 public class OBJExporter {
 	private static final int MIN_ELEVATION = 0;
 	
-	public static void main(String[] args) {
+	public static void main(String[] args) throws IOException {
 		TerrainMap map = new TerrainMap(2, 3);
 		map.getTileAt(0, 0).setElevation(9);
 		map.getTileAt(0, 1).setElevation(6);
@@ -15,41 +21,44 @@ public class OBJExporter {
 	}
 	
 	
-	public static void exportAsOBJ(TerrainMap map, File file) {
-		int vertNum = 1;
-		int tileNum = 0;
-		int collumnNum = 0;
-		int rowNum = 0;
-		for (int rowIndex = 0; rowIndex < map.getNumRows(); rowIndex++) {
-			for (int colIndex = 0; colIndex < map.getNumColumns(); colIndex++) {
-				int elevation = map.getTileAt(rowIndex, colIndex).getElevation();
-				//Vertices 
-				System.out.printf("%d v %d %d %d\n", vertNum, collumnNum, rowNum, elevation);
-				System.out.printf("%d v %d %d %d\n", vertNum+1, collumnNum, rowNum, MIN_ELEVATION);
-				System.out.printf("%d v %d %d %d\n", vertNum+1, collumnNum, rowNum+1, MIN_ELEVATION);
-				System.out.printf("%d v %d %d %d\n", vertNum+1, collumnNum, rowNum+1, elevation);
-				System.out.printf("%d v %d %d %d\n", vertNum+1, collumnNum+1, rowNum, elevation);
-				System.out.printf("%d v %d %d %d\n", vertNum+1, collumnNum+1, rowNum, MIN_ELEVATION);
-				System.out.printf("%d v %d %d %d\n", vertNum+1, collumnNum+1, rowNum+1, MIN_ELEVATION);
-				System.out.printf("%d v %d %d %d\n", vertNum+1, collumnNum+1, rowNum+1, elevation);
-				
-				System.out.println();
-				//Faces
-				System.out.printf("f %d %d %d %d\n", 8*tileNum+4, 8*tileNum+3, 8*tileNum+2, 8*tileNum+1);
-				System.out.printf("f %d %d %d %d\n", 8*tileNum+2, 8*tileNum+6, 8*tileNum+5, 8*tileNum+1);
-				System.out.printf("f %d %d %d %d\n", 8*tileNum+3, 8*tileNum+7, 8*tileNum+6, 8*tileNum+2);
-				System.out.printf("f %d %d %d %d\n", 8*tileNum+8, 8*tileNum+7, 8*tileNum+3, 8*tileNum+4);
-				System.out.printf("f %d %d %d %d\n", 8*tileNum+5, 8*tileNum+8, 8*tileNum+4, 8*tileNum+1);
-				System.out.printf("f %d %d %d %d\n", 8*tileNum+6, 8*tileNum+7, 8*tileNum+8, 8*tileNum+5);
-				System.out.println();
-				
-				vertNum+=8;;	
-				tileNum++;
-				collumnNum++;
+	public static void exportAsOBJ(TerrainMap map, File file) throws IOException {
+		PrintWriter writer;
+		try {
+			writer = new PrintWriter(file);
+			int tileNum = 0;
+			int collumnNum = 0;
+			int rowNum = 0;
+			for (int rowIndex = 0; rowIndex < map.getNumRows(); rowIndex++) {
+				for (int colIndex = 0; colIndex < map.getNumColumns(); colIndex++) {
+					int elevation = map.getTileAt(rowIndex, colIndex).getElevation();
+		
+					//Vertices 
+					writer.printf("v %d %d %d\n", collumnNum, rowNum, elevation);
+					writer.printf("v %d %d %d\n", collumnNum, rowNum, MIN_ELEVATION);
+					writer.printf("v %d %d %d\n", collumnNum, rowNum+1, MIN_ELEVATION);
+					writer.printf("v %d %d %d\n", collumnNum, rowNum+1, elevation);
+					writer.printf("v %d %d %d\n", collumnNum+1, rowNum, elevation);
+					writer.printf("v %d %d %d\n", collumnNum+1, rowNum, MIN_ELEVATION);
+					writer.printf("v %d %d %d\n", collumnNum+1, rowNum+1, MIN_ELEVATION);
+					writer.printf("v %d %d %d\n", collumnNum+1, rowNum+1, elevation);
+					
+					//Faces
+					writer.printf("f %d %d %d %d\n", 8*tileNum+4, 8*tileNum+3, 8*tileNum+2, 8*tileNum+1);
+					writer.printf("f %d %d %d %d\n", 8*tileNum+2, 8*tileNum+6, 8*tileNum+5, 8*tileNum+1);
+					writer.printf("f %d %d %d %d\n", 8*tileNum+3, 8*tileNum+7, 8*tileNum+6, 8*tileNum+2);
+					writer.printf("f %d %d %d %d\n", 8*tileNum+8, 8*tileNum+7, 8*tileNum+3, 8*tileNum+4);
+					writer.printf("f %d %d %d %d\n", 8*tileNum+5, 8*tileNum+8, 8*tileNum+4, 8*tileNum+1);
+					writer.printf("f %d %d %d %d\n", 8*tileNum+6, 8*tileNum+7, 8*tileNum+8, 8*tileNum+5);
+						
+					tileNum++;
+					collumnNum++;
+				}
+				rowNum++;
 			}
-			rowNum++;
+			writer.close();
+		} catch (IOException e) {
+			new Alert(AlertType.ERROR, "The file you tried to open could not be found.").showAndWait();
 		}
-
 	}
 
 }
