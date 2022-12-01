@@ -28,64 +28,28 @@ import javafx.stage.FileChooser;
 public class TileEditorController {
 
 	private Tile hoverTile;
-
-	private CanvasMapEditor canvasMapEditor;
+	private MouseTool currentTool;
 
 	@FXML
 	private ToggleGroup ToolButtonGroup;
-
 	@FXML
 	private CheckBox showHeightCheckBox;
-
 	@FXML
 	private ToggleButton switchViewButton;
-
 	@FXML
 	private Slider elevationSlider;
-
 	@FXML
 	private Canvas tileGridCanvas;
-
 	@FXML
 	private Button exportButton;
 
-	// File menu items
-
-	@FXML
-	private MenuItem openFileMenuItem;
-
-	@FXML
-	private MenuItem saveFileAsMenuItem;
-
-	@FXML
-	private MenuItem quit;
-
-	// Edit menu items
-
-	@FXML
-	private MenuItem randomizeMenuItem;
-
-	@FXML
-	private MenuItem smoothEditButton;
-
-    @FXML
-    private MenuItem resetItem;
-
-	// Navigation menu items
-	@FXML
-	private MenuItem WelcomeScreenMenuItem;
-
-	@FXML
-	private MenuItem AboutMenuItem;
-
 	@FXML
 	private ToggleButton toolButtonHeightPen;
-
 	@FXML
 	private ToggleButton toolButtonSelect;
-
 	@FXML
 	private ToggleGroup toolButtonToggleGroup;
+
 
 	// FXML initializer and event handlers
 
@@ -94,17 +58,17 @@ public class TileEditorController {
 		App.getMainWindow().setTitle("Grid Editor");
 		showHeightCheckBox.setVisible(true);
 		drawGridOnCanvas();
-		canvasMapEditor = new CanvasMapEditor(new HeightPenMouseTool());
+		currentTool = new HeightPenMouseTool(this);
 	}
 
 	@FXML
 	void activateToolHeightPen(ActionEvent event) {
-		canvasMapEditor.setCurrentTool(new HeightPenMouseTool());
+		currentTool = new HeightPenMouseTool(this);
 	}
 
 	@FXML
 	void activateToolSelect(ActionEvent event) {
-		canvasMapEditor.setCurrentTool(new SelectMouseTool());
+		currentTool = new SelectMouseTool(this);
 	}
 
 	@FXML
@@ -115,18 +79,22 @@ public class TileEditorController {
 
 	@FXML
 	void handleCanvasMousePress(MouseEvent event) {
-		generalCanvasInteraction(event);
+		currentTool.mousePressed(event);
 	}
 
 	@FXML
 	void handleCanvasMouseRelease(MouseEvent event) {
-
+		currentTool.mouseReleased(event);
 	}
 
 	@FXML
 	void handleCanvasDrag(MouseEvent event) {
-		generalCanvasInteraction(event);
+		currentTool.mouseDragged(event);
+	}
 
+	@FXML
+	void handleCanvasMove(MouseEvent event) {
+		currentTool.mouseMoved(event);
 	}
 
 	@FXML
@@ -239,9 +207,7 @@ public class TileEditorController {
 		}
     }
 
-	// Private helper methods for FXML event handlers
-
-	private void drawGridOnCanvas() {
+	void drawGridOnCanvas() {
 		TerrainMap map = App.getTerrainMap();
 		GraphicsContext gc = tileGridCanvas.getGraphicsContext2D();
 		double tileSize = getTileSize();
@@ -260,8 +226,8 @@ public class TileEditorController {
 				gc.setFill(color); // should depend on tile's elevation
 				double x = tileSize * c;
 				double y = tileSize * r;
-				gc.strokeRect(x, y, tileSize - 1, tileSize - 1);
-				gc.fillRect(x, y, tileSize - 1, tileSize - 1);
+				gc.strokeRect(x, y, tileSize - 2, tileSize - 2);
+				gc.fillRect(x, y, tileSize - 2, tileSize - 2);
 				if (showHeightCheckBox.isSelected()) {
 					if (elevation > 150) {
 						gc.setFill(Color.BLACK);
@@ -275,16 +241,7 @@ public class TileEditorController {
 
 	}
 
-	// A helper method for handling click and drag events
-	private void generalCanvasInteraction(MouseEvent event) {
-		double x = event.getX();
-		double y = event.getY();
-		Tile tileToEdit = getTile(x, y);
-		tileToEdit.setElevation((int) elevationSlider.getValue());
-		drawGridOnCanvas();
-	}
-
-	private Tile getTile(double x, double y) {
+	Tile getTile(double x, double y) {
 		double tileSize = getTileSize();
 		int colNum = (int) (x / tileSize);
 		int rowNum = (int) (y / tileSize);
@@ -302,4 +259,9 @@ public class TileEditorController {
 
 	}
 
+	Slider getElevationSlider() {
+		return elevationSlider;
+	}
+	
+	
 }
