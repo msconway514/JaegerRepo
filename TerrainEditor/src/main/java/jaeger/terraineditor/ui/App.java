@@ -19,7 +19,7 @@ public class App extends Application {
 
     private static Scene scene;
     private static Stage mainWindow;
-    private static TerrainMap terrainMap = new TerrainMap(10, 10);
+    private static TerrainMap terrainMap = new TerrainMap(10, 10); //here WelcomeScreenController.getNumRows()
 
     @Override
     public void start(Stage stage) throws IOException {

@@ -3,6 +3,7 @@ package jaeger.terraineditor.ui;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.util.ArrayList;
 
 import jaeger.terraineditor.datamodel.OBJExporter;
 import jaeger.terraineditor.datamodel.TerrainMap;
@@ -29,6 +30,7 @@ public class TileEditorController {
 
 	private Tile hoverTile;
 	private MouseTool currentTool;
+	private final int ELEVATION = 50;
 
 	@FXML
 	private ToggleGroup ToolButtonGroup;
@@ -59,6 +61,17 @@ public class TileEditorController {
 		showHeightCheckBox.setVisible(true);
 		drawGridOnCanvas();
 		currentTool = new HeightPenMouseTool(this);
+		elevationSlider.valueProperty().addListener( (observable, oldValue, newValue) -> handleElevationSliderChange(oldValue, newValue) );
+	}
+
+	private void handleElevationSliderChange(Number oldValue, Number newValue) {
+		// if you're on the selection tool, then change the grid cells?
+		if(toolButtonSelect.isSelected()) {
+//			ArrayList<Tile> selectedTiles = SelectMouseTool.getSelectedTiles();
+//			for (Tile selectedTile:selectedTiles){
+//				selectedTile.setElevation((int) getElevationSlider().getValue());
+//			}
+		}
 	}
 
 	@FXML
@@ -202,9 +215,11 @@ public class TileEditorController {
     	TerrainMap map = App.getTerrainMap();
     	for (int r = 0; r < map.getNumRows(); r++) {
 			for (int c = 0; c < map.getNumColumns(); c++) {
-				
+				Tile tile = map.getTileAt(r, c);
+				tile.setElevation(ELEVATION);
 			}
 		}
+    	drawGridOnCanvas();
     }
 
 	void drawGridOnCanvas() {
@@ -218,7 +233,8 @@ public class TileEditorController {
 				int elevation = tile.getElevation();
 				if (tile.equals(hoverTile)) {
 					gc.setStroke(Color.RED);
-				} else {
+				} // else if it's a selected tile, change color again
+				else {
 					gc.setStroke(Color.FORESTGREEN);
 				}
 				int rgbVal = tile.getElevation();
