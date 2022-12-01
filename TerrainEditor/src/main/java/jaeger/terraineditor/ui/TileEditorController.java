@@ -68,6 +68,9 @@ public class TileEditorController {
 	@FXML
 	private MenuItem smoothEditButton;
 
+    @FXML
+    private MenuItem resetItem;
+
 	// Navigation menu items
 	@FXML
 	private MenuItem WelcomeScreenMenuItem;
@@ -224,6 +227,16 @@ public class TileEditorController {
 			}
 		}
     	
+    }
+    
+    @FXML
+    void resetMapAction(ActionEvent event) {
+    	TerrainMap map = App.getTerrainMap();
+    	for (int r = 0; r < map.getNumRows(); r++) {
+			for (int c = 0; c < map.getNumColumns(); c++) {
+				
+			}
+		}
     }
 
 	// Private helper methods for FXML event handlers

@@ -79,6 +79,7 @@
                <items>
                   <MenuItem fx:id="randomizeMenuItem" mnemonicParsing="false" onAction="#randomizeAction" text="Randomize" />
                   <MenuItem fx:id="smoothEditButton" mnemonicParsing="false" onAction="#smoothAction" text="Smooth" />
+                  <MenuItem fx:id="resetItem" mnemonicParsing="false" onAction="#resetMapAction" text="Reset" />
                </items></Menu>
           <Menu mnemonicParsing="false" text="Navigate ">
             <items>

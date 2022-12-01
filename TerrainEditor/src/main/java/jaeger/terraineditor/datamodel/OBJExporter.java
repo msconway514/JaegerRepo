@@ -26,11 +26,11 @@ public class OBJExporter {
 		try {
 			writer = new PrintWriter(file);
 			int tileNum = 0;
-			int collumnNum = 0;
 			int rowNum = 0;
 			for (int rowIndex = 0; rowIndex < map.getNumRows(); rowIndex++) {
+				int collumnNum = 0;
 				for (int colIndex = 0; colIndex < map.getNumColumns(); colIndex++) {
-					int elevation = map.getTileAt(rowIndex, colIndex).getElevation();
+					int elevation = ((map.getTileAt(rowIndex, colIndex).getElevation()) + 10);
 		
 					//Vertices 
 					writer.printf("v %d %d %d\n", collumnNum, rowNum, elevation);
