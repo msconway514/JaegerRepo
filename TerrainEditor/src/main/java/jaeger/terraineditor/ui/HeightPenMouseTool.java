@@ -31,8 +31,10 @@ public class HeightPenMouseTool extends MouseTool {
 	
 	private void applyPen(MouseEvent event) {
 		Tile tileToEdit = controller.getTile(event.getX(), event.getY());
-		tileToEdit.setElevation((int) controller.getElevationSlider().getValue());
-		controller.drawGridOnCanvas();
+		if (tileToEdit != null) {
+			tileToEdit.setElevation((int) controller.getElevationSlider().getValue());
+			controller.drawGridOnCanvas();
+		}
 	}
 	
 	
