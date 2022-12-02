@@ -81,21 +81,21 @@ public class TerrainMap {
 		Tile mainTile = this.getTileAt(rowIndex, colIndex);
 		numTotal += mainTile.getElevation();
 		for (int count = -1; count < 2; count++) {
-			if (isboxInCanvas(rowIndex - 1, count + colIndex)) {
+			if (isLocationInGrid(rowIndex - 1, count + colIndex)) {
 				Tile tempTile = this.getTileAt(rowIndex - 1, count + colIndex);
 				numTotal += tempTile.getElevation();
 				numNeighbors++;
 			}
 		}
 		for (int count = -1; count < 2; count = count + 2) {
-			if (isboxInCanvas(rowIndex, colIndex + count)) {
+			if (isLocationInGrid(rowIndex, colIndex + count)) {
 				Tile tempTile = this.getTileAt(rowIndex, colIndex + count);
 				numTotal += tempTile.getElevation();
 				numNeighbors++;
 			}
 		}
 		for (int count = -1; count < 2; count++) {
-			if (isboxInCanvas(rowIndex + 1, colIndex + count)) {
+			if (isLocationInGrid(rowIndex + 1, colIndex + count)) {
 				Tile tempTile = this.getTileAt(rowIndex + 1, colIndex + count);
 				numTotal += tempTile.getElevation();
 				numNeighbors++;
@@ -111,7 +111,7 @@ public class TerrainMap {
 		}
 	}
 
-	private boolean isboxInCanvas(int rowIndex, int colIndex) {
+	private boolean isLocationInGrid(int rowIndex, int colIndex) {
 		if ((rowIndex < 0) || (rowIndex >= this.getNumRows())) {
 			return false;
 		} else if ((colIndex < 0) || (colIndex >= this.numColumns)) {
@@ -120,5 +120,23 @@ public class TerrainMap {
 			return true;
 		}
 	}
+	
+	public void resize(int newNumRows, int newNumCols) {
+		Tile[][] newTileArray = new Tile[newNumRows][newNumCols];
+		
+		for (int rowIndex = 0; rowIndex < newNumRows; rowIndex++) {
+			for (int columnIndex = 0; columnIndex < newNumCols; columnIndex++) {
+				if(rowIndex < numRows && columnIndex < numColumns) {
+					newTileArray[rowIndex][columnIndex] = tileArray[rowIndex][columnIndex];
+				} else {
+					newTileArray[rowIndex][columnIndex] = new Tile(rowIndex, columnIndex, DEFAULT_ELEVATION);
+				}
+			}
+		}
+		this.tileArray = newTileArray;
+		this.numColumns = newNumCols;
+		this.numRows = newNumRows;
+	}
+	
 
 }

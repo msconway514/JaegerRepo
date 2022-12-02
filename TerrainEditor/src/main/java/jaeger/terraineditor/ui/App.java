@@ -19,7 +19,7 @@ public class App extends Application {
 
     private static Scene scene;
     private static Stage mainWindow;
-    private static TerrainMap terrainMap = new TerrainMap(10, 10); //here WelcomeScreenController.getNumRows()
+    private static TerrainMap terrainMap;
 
     @Override
     public void start(Stage stage) throws IOException {
@@ -81,7 +81,6 @@ public class App extends Application {
 
 	public static void switchToAlternate() {
 		App.setRoot("alternateViewScreen");	
-		
 	}
 
 

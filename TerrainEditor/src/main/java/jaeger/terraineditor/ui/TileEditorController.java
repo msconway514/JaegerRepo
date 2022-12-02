@@ -4,6 +4,7 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Optional;
 
 import jaeger.terraineditor.datamodel.OBJExporter;
 import jaeger.terraineditor.datamodel.TerrainMap;
@@ -20,6 +21,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.MenuItem;
 import javafx.scene.control.Slider;
+import javafx.scene.control.TextInputDialog;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.input.MouseEvent;
@@ -87,7 +89,6 @@ public class TileEditorController {
 	@FXML
 	void switchViewAction(ActionEvent event) {
 		App.switchToAlternate();
-
 	}
 
 	@FXML
@@ -221,10 +222,43 @@ public class TileEditorController {
 		}
     	drawGridOnCanvas();
     }
+    
+    @FXML
+    void actionResize(ActionEvent event) {
+    	TerrainMap map = App.getTerrainMap();
+    	TextInputDialog tidRows = new TextInputDialog(""+map.getNumRows());
+    	tidRows.setTitle("Resize");
+    	tidRows.setHeaderText("Enter new number of rows: ");
+    	tidRows.setContentText("Please enter a number 1..50:");
+    	Optional<String> resultRows = tidRows.showAndWait();
+    	
+    	try {
+	    	if (resultRows.isPresent()) {
+	    		String numRowsText = resultRows.get();
+	    		int newNumRows = Integer.parseInt(numRowsText);
+	
+	        	TextInputDialog tidCols = new TextInputDialog(""+map.getNumColumns());
+	        	tidCols.setTitle("Resize");
+	        	tidCols.setHeaderText("Enter new number of cols: ");
+	        	tidCols.setContentText("Please enter a number 1..50:");
+	        	Optional<String> resultCols = tidCols.showAndWait();
+	        	
+	        	if (resultCols.isPresent()) {
+	        		String numColsText = resultCols.get();
+	        		int newNumCols = Integer.parseInt(numColsText);
+	        		map.resize(newNumRows, newNumCols);
+	            	drawGridOnCanvas();
+	        	}    		
+	    	}
+    	} catch (NumberFormatException ex) {
+    		new Alert(AlertType.WARNING, "Please enter a valid number.");
+    	}
+    }
 
 	void drawGridOnCanvas() {
 		TerrainMap map = App.getTerrainMap();
 		GraphicsContext gc = tileGridCanvas.getGraphicsContext2D();
+		gc.clearRect(0, 0, tileGridCanvas.getWidth(), tileGridCanvas.getHeight());
 		double tileSize = getTileSize();
 
 		for (int r = 0; r < map.getNumRows(); r++) {

@@ -1,5 +1,6 @@
 package jaeger.terraineditor.ui;
 
+import jaeger.terraineditor.datamodel.TerrainMap;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -27,14 +28,8 @@ public class WelcomeScreenController {
 	public void initialize() {
 		colChoiceBox.getItems().addAll(4, 5, 6, 7, 8, 9, 10, 11, 12);
 		rowChoiceBox.getItems().addAll(4, 5, 6, 7, 8, 9, 10, 11, 12);
-	}
-	
-	public int getNumCol() {
-		return colChoiceBox.getValue();
-	}
-	
-	public int getNumRows() {
-		return rowChoiceBox.getValue();
+		colChoiceBox.setValue(5);
+		rowChoiceBox.setValue(5);
 	}
     
     @FXML
@@ -44,6 +39,7 @@ public class WelcomeScreenController {
     
     @FXML
     void switchToTileEditor(ActionEvent event) {
+    	App.setTerrainMap(new TerrainMap(rowChoiceBox.getValue(), colChoiceBox.getValue()));
     	App.switchToTileEditor();
     }
     
