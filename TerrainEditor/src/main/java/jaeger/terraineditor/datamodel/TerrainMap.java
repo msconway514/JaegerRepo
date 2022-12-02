@@ -3,8 +3,8 @@ package jaeger.terraineditor.datamodel;
 import java.util.Random;
 
 public class TerrainMap {
-	public final int DEFAULT_ELEVATION = 50;
-	public final int MAX_ELEVATION = 255;
+	public static final int DEFAULT_ELEVATION = 50;
+	public static final int MAX_ELEVATION = 255;
 
 	// private double tileSize; // for real world printing???
 	private int numRows;

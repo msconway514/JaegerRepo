@@ -10,7 +10,9 @@ import javafx.scene.control.Alert.AlertType;
 
 
 public class OBJExporter {
-	private static final int MIN_ELEVATION = 0;
+	public static final double BASE_THICKNESS_IN_MM = 5;
+	public static final double SQUARE_SIZE_IN_MM = 30;
+	public static final double MAX_ELEVATION_IN_MM = 60;
 	
 	public static void main(String[] args) throws IOException {
 		TerrainMap map = new TerrainMap(2, 3);
@@ -30,17 +32,24 @@ public class OBJExporter {
 			for (int rowIndex = 0; rowIndex < map.getNumRows(); rowIndex++) {
 				int collumnNum = 0;
 				for (int colIndex = 0; colIndex < map.getNumColumns(); colIndex++) {
-					int elevation = ((map.getTileAt(rowIndex, colIndex).getElevation()) + 10);
+					int elevation = (map.getTileAt(rowIndex, colIndex).getElevation());
 		
 					//Vertices 
-					writer.printf("v %d %d %d\n", collumnNum, rowNum, elevation);
-					writer.printf("v %d %d %d\n", collumnNum, rowNum, MIN_ELEVATION);
-					writer.printf("v %d %d %d\n", collumnNum, rowNum+1, MIN_ELEVATION);
-					writer.printf("v %d %d %d\n", collumnNum, rowNum+1, elevation);
-					writer.printf("v %d %d %d\n", collumnNum+1, rowNum, elevation);
-					writer.printf("v %d %d %d\n", collumnNum+1, rowNum, MIN_ELEVATION);
-					writer.printf("v %d %d %d\n", collumnNum+1, rowNum+1, MIN_ELEVATION);
-					writer.printf("v %d %d %d\n", collumnNum+1, rowNum+1, elevation);
+					double leftX = collumnNum * SQUARE_SIZE_IN_MM;
+					double rightX = (collumnNum+1) * SQUARE_SIZE_IN_MM; 
+					double topY = rowNum * SQUARE_SIZE_IN_MM;
+					double bottomY = (rowNum + 1) * SQUARE_SIZE_IN_MM;
+					double elevationInMM = ((double) elevation / TerrainMap.MAX_ELEVATION) * MAX_ELEVATION_IN_MM;
+					double topZ = BASE_THICKNESS_IN_MM + elevationInMM;
+					double bottomZ = 0;
+					writer.printf("v %f %f %f\n", leftX, topY, topZ);
+					writer.printf("v %f %f %f\n", leftX, topY, bottomZ);
+					writer.printf("v %f %f %f\n", leftX, bottomY, bottomZ);
+					writer.printf("v %f %f %f\n", leftX, bottomY, topZ);
+					writer.printf("v %f %f %f\n", rightX, topY, topZ);
+					writer.printf("v %f %f %f\n", rightX, topY, bottomZ);
+					writer.printf("v %f %f %f\n", rightX, bottomY, bottomZ);
+					writer.printf("v %f %f %f\n", rightX, bottomY, topZ);
 					
 					//Faces
 					writer.printf("f %d %d %d %d\n", 8*tileNum+4, 8*tileNum+3, 8*tileNum+2, 8*tileNum+1);
