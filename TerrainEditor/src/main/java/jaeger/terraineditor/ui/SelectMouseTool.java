@@ -7,11 +7,12 @@ import javafx.scene.input.MouseEvent;
 
 public class SelectMouseTool extends MouseTool {
 
+	private ArrayList<Tile> selectedTiles; 
+
 	public SelectMouseTool(TileEditorController controller) {
 		super(controller);
+		selectedTiles = new ArrayList<>();
 	}
-
-	private ArrayList<Tile> selectedTiles; 
 	
 	public ArrayList<Tile> getSelectedTiles() {
 		return selectedTiles;
