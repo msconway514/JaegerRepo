@@ -114,7 +114,7 @@ public class TerrainMap {
 	private boolean isLocationInGrid(int rowIndex, int colIndex) {
 		if ((rowIndex < 0) || (rowIndex >= this.getNumRows())) {
 			return false;
-		} else if ((colIndex < 0) || (colIndex >= this.numColumns)) {
+		} else if ((colIndex < 0) || (colIndex >= this.getNumColumns())) {
 			return false;
 		} else {
 			return true;
