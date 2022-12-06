@@ -15,7 +15,7 @@ public class SelectMouseTool extends MouseTool {
 	}
 	
 	public ArrayList<Tile> getSelectedTiles() {
-		return selectedTiles;
+		return selectedTiles;	
 	}
 
 	@Override

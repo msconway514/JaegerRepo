@@ -34,6 +34,8 @@ public class TileEditorController {
 	private Tile hoverTile;
 	private MouseTool currentTool;
 	private final int ELEVATION = 50;
+	private ArrayList<Tile> selectedTiles = null;
+	//private SelectMouseTool selectMouseTool = new SelectMouseTool(this);
 
 	@FXML
 	private ToggleGroup ToolButtonGroup;
@@ -70,10 +72,12 @@ public class TileEditorController {
 	private void handleElevationSliderChange(Number oldValue, Number newValue) {
 		// if you're on the selection tool, then change the grid cells?
 		if(toolButtonSelect.isSelected()) {
-//			ArrayList<Tile> selectedTiles = SelectMouseTool.getSelectedTiles();
-//			for (Tile selectedTile:selectedTiles){
-//				selectedTile.setElevation((int) getElevationSlider().getValue());
-//			}
+			//activateToolSelect();
+			ArrayList<Tile> selectedTiles = ((SelectMouseTool) currentTool).getSelectedTiles();
+			for (Tile selectedTile:selectedTiles){
+				selectedTile.setElevation((int) getElevationSlider().getValue());
+				drawGridOnCanvas();
+			}
 		}
 	}
 
@@ -268,8 +272,12 @@ public class TileEditorController {
 				int elevation = tile.getElevation();
 				if (tile.equals(hoverTile)) {
 					gc.setStroke(Color.RED);
-				} // else if it's a selected tile, change color again
-				else {
+				}
+				else if (selectedTiles != null){
+					if(selectedTiles.contains(tile)) {
+						gc.setStroke(Color.PEACHPUFF);
+					}
+				}else {
 					gc.setStroke(Color.FORESTGREEN);
 				}
 				int rgbVal = tile.getElevation();
