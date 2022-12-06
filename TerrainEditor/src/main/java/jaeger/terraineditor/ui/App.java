@@ -59,6 +59,19 @@ public class App extends Application {
 		}
 	}
 	
+	public static void switchToTemplates() {
+		Stage templates = new Stage();
+		try {
+			BorderPane root = (BorderPane) loadFXML("TemplateScreen");
+			Scene scene = new Scene(root, root.getPrefWidth(), root.getPrefHeight());
+			templates.setTitle("Template Screen");
+			templates.setScene(scene);
+			templates.show();
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
+	
 	public static void switchToTileEditor() {
         App.setRoot("TileEditorScreen");		
 	}

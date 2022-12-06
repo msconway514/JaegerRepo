@@ -14,6 +14,9 @@ public class WelcomeScreenController {
 
 	@FXML
 	private Button AboutButton;
+	
+    @FXML
+    private Button templateButton;
 
 	@FXML
 	private Button TerrainBuilderButton;
@@ -35,6 +38,11 @@ public class WelcomeScreenController {
     @FXML
     void switchToAbout(ActionEvent event) {
     	App.switchToAbout();
+    }
+
+    @FXML
+    void switchToTemplates(ActionEvent event) {
+    	App.switchToTemplates();
     }
     
     @FXML

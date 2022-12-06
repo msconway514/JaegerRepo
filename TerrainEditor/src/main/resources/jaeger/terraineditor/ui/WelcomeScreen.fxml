@@ -62,6 +62,7 @@
                         </Button>
                      </children>
                   </HBox>
+                  <Button fx:id="templateButton" mnemonicParsing="false" onAction="#switchToTemplates" text="Load From Template" />
                   <Button fx:id="AboutButton" mnemonicParsing="false" onAction="#switchToAbout" text="About" />
                   <Button fx:id="quitButton" mnemonicParsing="false" onAction="#quit" text="Quit" />
                </children>
