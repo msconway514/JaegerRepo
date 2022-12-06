@@ -114,22 +114,41 @@ public class App extends Application {
     	}
     }
     
+    /**
+     * Launches the program
+     * @param args
+     */
     public static void main(String[] args) {
         launch();
     }
     
+    /**
+     * Gets the main window
+     * @return Stage - the main window
+     */
     public static Stage getMainWindow() {
     	return mainWindow;
     }
 
+    /**
+     * Gets the terrain map
+     * @return TerrainMap - the terrain map
+     */
 	public static TerrainMap getTerrainMap() {
 		return terrainMap;
 	}
 
+	/**
+	 * Sets the terrain map
+	 * @param map - the terrain map app will be using
+	 */
 	public static void setTerrainMap(TerrainMap map) {
 		App.terrainMap = map;
 	}
 
+	/**
+	 * Switches the UI to the alternate view screen
+	 */
 	public static void switchToAlternate() {
 		App.setRoot("alternateViewScreen");	
 	}
