@@ -259,7 +259,7 @@ public class TileEditorController {
     		new Alert(AlertType.WARNING, "Please enter a valid number.");
     	}
     }
-
+    
 	void drawGridOnCanvas() {
 		TerrainMap map = App.getTerrainMap();
 		GraphicsContext gc = tileGridCanvas.getGraphicsContext2D();
@@ -275,7 +275,7 @@ public class TileEditorController {
 				}
 				else if (selectedTiles != null){
 					if(selectedTiles.contains(tile)) {
-						gc.setStroke(Color.PEACHPUFF);
+						gc.setStroke(Color.BLUE);
 					}
 				}else {
 					gc.setStroke(Color.FORESTGREEN);

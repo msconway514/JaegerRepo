@@ -15,7 +15,12 @@ public class TerrainMap implements Cloneable{
 	private int numColumns;
 
 	private Tile[][] tileArray;
-
+	
+	/**
+	 * Constructs a TerrainMap object
+	 * @param numRows- the number of rows in the terrain map
+	 * @param numColumns- the number of columns in the terrain map
+	 */
 	public TerrainMap(int numRows, int numColumns) {
 		this.numRows = numRows;
 		this.numColumns = numColumns;
@@ -23,7 +28,10 @@ public class TerrainMap implements Cloneable{
 		this.tileArray = new Tile[numRows][numColumns];
 		fillArrayWithBlankTiles();
 	}
-
+	
+	/**
+	 * Fills the tile array with blank tiles
+	 */
 	private void fillArrayWithBlankTiles() {
 		for (int rowIndex = 0; rowIndex < tileArray.length; rowIndex++) {
 			for (int columnIndex = 0; columnIndex < tileArray[rowIndex].length; columnIndex++) {
@@ -31,11 +39,18 @@ public class TerrainMap implements Cloneable{
 			}
 		}
 	}
-
+	/**
+	 * returns the number of rows in the terrain map
+	 * @return numRows- the number of rows in the terrain map
+	 */
 	public int getNumRows() {
 		return numRows;
 	}
-
+	
+	/**
+	 * returns the number of columns in the terrain map
+	 * @return numColumns- the number of columns in the terrain map
+	 */
 	public int getNumColumns() {
 		return numColumns;
 	}
@@ -52,11 +67,18 @@ public class TerrainMap implements Cloneable{
 			return tileArray[row][column];
 		}
 	}
-
+	
+	/**
+	 * returns the array containing the tiles in the terrain map
+	 * @return tileArray- the array containing tiles of the terrain map
+	 */
 	public Tile[][] getTileArray() {
 		return tileArray;
 	}
-
+	
+	/**
+	 * Sets a random elevation for each tile in the terrain map 
+	 */
 	public void randomize() {
 		Random randGen = new Random();
 		for (int r = 0; r < this.getNumRows(); r++) {
@@ -67,7 +89,10 @@ public class TerrainMap implements Cloneable{
 			}
 		}
 	}
-
+	
+	/**
+	 * Sets the elevation of the tiles to be averaged with the surrounding tiles
+	 */
 	public void smooth() {
 		for (int rowIndex = 0; rowIndex < this.getNumRows(); rowIndex++) {
 			for (int colIndex = 0; colIndex < this.getNumColumns(); colIndex++) {
@@ -78,7 +103,13 @@ public class TerrainMap implements Cloneable{
 			}
 		}
 	}
-
+	
+	/**
+	 * Helper method that finds the average elevation of surrounding tiles 
+	 * @param rowIndex- the index of the row the tile is in
+	 * @param colIndex- the index of the column the tile is in
+	 * @return the average of the nearby tiles
+	 */
 	private int averageOfNearByTiles(int rowIndex, int colIndex) {
 		int numNeighbors = 1;
 		int numTotal = 0;
@@ -114,7 +145,13 @@ public class TerrainMap implements Cloneable{
 			return returnTotal;
 		}
 	}
-
+	
+	/**
+	 * Checks to see if a tile is in the terrain map
+	 * @param rowIndex- the index of the row the tile is in
+	 * @param colIndex- the index of the column the tile is in
+	 * @return- true if the tile is in the terrain map
+	 */
 	private boolean isLocationInGrid(int rowIndex, int colIndex) {
 		if ((rowIndex < 0) || (rowIndex >= this.getNumRows())) {
 			return false;
@@ -125,6 +162,11 @@ public class TerrainMap implements Cloneable{
 		}
 	}
 	
+	/**
+	 * Sets the size of the terrain map to be a new size
+	 * @param newNumRows- the number of rows that the terrain map will be set to
+	 * @param newNumCols- the number of columns that the terrain map will be set to
+	 */
 	public void resize(int newNumRows, int newNumCols) {
 		Tile[][] newTileArray = new Tile[newNumRows][newNumCols];
 		
