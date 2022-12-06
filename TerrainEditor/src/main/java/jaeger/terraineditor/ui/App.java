@@ -46,6 +46,19 @@ public class App extends Application {
 		}
 	}
 	
+	public static void switchToThreeDimensional() {
+		Stage threeDimensional = new Stage();
+		try {
+			BorderPane root = (BorderPane) loadFXML("ThreeDimensionalViewScreen");
+			Scene scene = new Scene(root, root.getPrefWidth(), root.getPrefHeight());
+			threeDimensional.setTitle("3D View Screen");
+			threeDimensional.setScene(scene);
+			threeDimensional.show();
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
+	
 	public static void switchToTileEditor() {
         App.setRoot("TileEditorScreen");		
 	}

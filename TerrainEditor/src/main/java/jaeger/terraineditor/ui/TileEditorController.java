@@ -93,7 +93,7 @@ public class TileEditorController {
 
 	@FXML
 	void switchViewAction(ActionEvent event) {
-		App.switchToAlternate();
+		App.switchToThreeDimensional();
 	}
 
 	@FXML
