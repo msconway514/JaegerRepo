@@ -29,10 +29,16 @@ public class App extends Application {
         mainWindow = stage;
     }
     
+    /**
+     * Switches the UI view to the welcome screen
+     */
 	public static void switchToWelcome() {
         App.setRoot("WelcomeScreen");
 	}
 	
+	/**
+	 * Switches the UI view to the about screen
+	 */
 	public static void switchToAbout() {
         Stage instructions = new Stage();
 		try {
@@ -46,6 +52,9 @@ public class App extends Application {
 		}
 	}
 	
+	/**
+	 * Switches the UI build the the three dimensional view screen
+	 */
 	public static void switchToThreeDimensional() {
 		Stage threeDimensional = new Stage();
 		try {
@@ -60,6 +69,9 @@ public class App extends Application {
 		}
 	}
 	
+	/**
+	 * Switches the view to the pre-saved templates
+	 */
 	public static void switchToTemplates() {
 		Stage templates = new Stage();
 		try {
@@ -73,14 +85,26 @@ public class App extends Application {
 		}
 	}
 	
+	/**
+	 * Switches the UI to the tile editor screen
+	 */
 	public static void switchToTileEditor() {
         App.setRoot("TileEditorScreen");		
 	}
 
+	/**
+	 * Sets the root for the scene to the fxml
+	 * @param fxml - the fxml root that needs to be set
+	 */
     static void setRoot(String fxml) {
         scene.setRoot(loadFXML(fxml));
     }
 
+    /**
+     * Returns the loaded fxml file from the String passed in
+     * @param fxml - the String of the file to be loaded
+     * @return Parent - the loaded fxml file
+     */
     private static Parent loadFXML(String fxml) {
     	try {
     		FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource(fxml + ".fxml"));
