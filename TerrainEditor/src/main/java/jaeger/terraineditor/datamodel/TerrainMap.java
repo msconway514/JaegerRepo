@@ -1,8 +1,12 @@
 package jaeger.terraineditor.datamodel;
 
+import java.util.ArrayList;
 import java.util.Random;
 
-public class TerrainMap {
+import jaeger.terraineditor.ui.App;
+import jaeger.terraineditor.ui.App.State;
+
+public class TerrainMap implements Cloneable{
 	public static final int DEFAULT_ELEVATION = 50;
 	public static final int MAX_ELEVATION = 255;
 
@@ -138,5 +142,42 @@ public class TerrainMap {
 		this.numRows = newNumRows;
 	}
 	
+	public TerrainMap clone() {
+		try {
+			TerrainMap clone = (TerrainMap) super.clone();
+			clone.tileArray = new Tile[numRows][numColumns];
+			for (int rowIndex = 0; rowIndex < numRows; rowIndex++) {
+				for (int columnIndex = 0; columnIndex < numColumns; columnIndex++) {
+					clone.tileArray[rowIndex][columnIndex]=tileArray[rowIndex][columnIndex].clone();
+				}
+			}
+			return clone;
+		}catch(CloneNotSupportedException e) {
+			e.printStackTrace();
+			return null;
+		}
+	}
+	
+	public State createMemento() {
+		return new State();
+	}
+	
+//	public void restoreState(State terrainmapState) {
+//		terrainmapState.restore();
+//		//drawGridOnCanvas();
+//	}
 
+	public class State{
+		private TerrainMap map;
+		
+		public State() {
+			map = (TerrainMap) App.getTerrainMap().clone();
+		}
+		
+		public void restore() {
+			App.setTerrainMap((TerrainMap) map.clone());
+			
+		}
+	}
+	
 }

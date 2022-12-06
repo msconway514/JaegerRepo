@@ -82,6 +82,26 @@ public class App extends Application {
 	public static void switchToAlternate() {
 		App.setRoot("alternateViewScreen");	
 	}
+	
+	public State createMemento() {
+		return new State();
+	}
+	
+//	public void restoreState(State terrainmapState) {
+//		terrainmapState.restore();
+//		drawGridOnCanvas();
+//	}
 
+	public class State{
+		private TerrainMap map;
+		
+		public State() {
+			map = (TerrainMap) App.terrainMap.clone();
+		}
+		
+		public void restore() {
+			App.this.terrainMap = (TerrainMap) terrainMap.clone();
+		}
+	}
 
 }

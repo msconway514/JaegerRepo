@@ -31,4 +31,14 @@ public class Tile {
 		return column;
 	} 
 	
+	public Tile clone() {
+		try {
+			Tile clone = (Tile) super.clone();
+			return clone;
+		}catch(CloneNotSupportedException e) {
+			e.printStackTrace();
+			return null;
+		}
+	}
+	
 }

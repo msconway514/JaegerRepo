@@ -10,6 +10,7 @@ import jaeger.terraineditor.datamodel.OBJExporter;
 import jaeger.terraineditor.datamodel.TerrainMap;
 import jaeger.terraineditor.datamodel.TerrainMapIO;
 import jaeger.terraineditor.datamodel.Tile;
+import jaeger.terraineditor.ui.App.State;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -288,7 +289,6 @@ public class TileEditorController {
 				}
 			}
 		}
-
 	}
 
 	Tile getTile(double x, double y) {
@@ -313,5 +313,10 @@ public class TileEditorController {
 		return elevationSlider;
 	}
 	
+	public void restoreState(State terrainmapState) {
+		terrainmapState.restore();
+		drawGridOnCanvas();
+	}
+
 	
 }
