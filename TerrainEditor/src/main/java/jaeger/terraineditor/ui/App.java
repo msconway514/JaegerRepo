@@ -54,6 +54,7 @@ public class App extends Application {
 			threeDimensional.setTitle("3D View Screen");
 			threeDimensional.setScene(scene);
 			threeDimensional.show();
+			//ThreeDimensionalViewController.setThreeDimensionalStage(threeDimensional);
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
