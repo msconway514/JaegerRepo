@@ -20,6 +20,9 @@
                      <VBox.margin>
                         <Insets bottom="50.0" top="100.0" />
                      </VBox.margin>
+                     <image>
+                        <Image url="@Pyramid3DView.png" />
+                     </image>
                   </ImageView>
                   <Button fx:id="openPyramidButton" mnemonicParsing="false" onAction="#openPyramidAction" text="Pyramid">
                      <VBox.margin>
