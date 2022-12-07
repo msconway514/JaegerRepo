@@ -56,7 +56,8 @@ public class TileEditorController {
 	private ToggleGroup toolButtonToggleGroup;
 	@FXML
 	private ToggleButton toolButtonDeselectTiles;
-
+	@FXML
+	private ToggleButton fillHeightTool;
 
 	// FXML initializer and event handlers
 
@@ -66,7 +67,8 @@ public class TileEditorController {
 		showHeightCheckBox.setVisible(true);
 		drawGridOnCanvas();
 		currentTool = new HeightPenMouseTool(this);
-		elevationSlider.valueProperty().addListener( (observable, oldValue, newValue) -> handleElevationSliderChange(oldValue, newValue) );
+		elevationSlider.valueProperty()
+				.addListener((observable, oldValue, newValue) -> handleElevationSliderChange(oldValue, newValue));
 	}
 
 	private void handleElevationSliderChange(Number oldValue, Number newValue) {
@@ -76,14 +78,14 @@ public class TileEditorController {
 		}
 		drawGridOnCanvas();
 	}
-	
+
 	private ArrayList<Tile> getSelectedTilesFromSelectionTool() {
 		if (currentTool instanceof SelectMouseTool) {
 			return ((SelectMouseTool) currentTool).getSelectedTiles();
 		} else {
 			return new ArrayList<Tile>(); // if the selection tool is not active, then no tiles should be selected.
 		}
-		
+
 	}
 
 	@FXML
@@ -97,11 +99,11 @@ public class TileEditorController {
 		currentTool = new SelectMouseTool(this);
 		drawGridOnCanvas();
 	}
-	
+
 	@FXML
 	void deselectAllAction(ActionEvent event) {
 		if (currentTool instanceof SelectMouseTool) {
-			((SelectMouseTool)currentTool).deselectAll();
+			((SelectMouseTool) currentTool).deselectAll();
 		}
 		drawGridOnCanvas();
 	}
@@ -212,12 +214,11 @@ public class TileEditorController {
 			}
 		}
 	}
-	
-    @FXML
-    void saveActionOBJ(ActionEvent event) throws IOException {
-    	FileChooser saveChooser = new FileChooser();
-		FileChooser.ExtensionFilter extFilter = new FileChooser.ExtensionFilter("Terrain Object (*.obj)",
-				"*.obj");
+
+	@FXML
+	void saveActionOBJ(ActionEvent event) throws IOException {
+		FileChooser saveChooser = new FileChooser();
+		FileChooser.ExtensionFilter extFilter = new FileChooser.ExtensionFilter("Terrain Object (*.obj)", "*.obj");
 		saveChooser.getExtensionFilters().add(extFilter);
 		File outputFile = saveChooser.showSaveDialog(App.getMainWindow());
 		if (outputFile != null) {
@@ -228,53 +229,53 @@ public class TileEditorController {
 				new Alert(AlertType.ERROR, "An I/O error occurred while trying to save this file.").showAndWait();
 			}
 		}
-    	
-    }
-    
-    @FXML
-    void resetMapAction(ActionEvent event) {
-    	TerrainMap map = App.getTerrainMap();
-    	for (int r = 0; r < map.getNumRows(); r++) {
+
+	}
+
+	@FXML
+	void resetMapAction(ActionEvent event) {
+		TerrainMap map = App.getTerrainMap();
+		for (int r = 0; r < map.getNumRows(); r++) {
 			for (int c = 0; c < map.getNumColumns(); c++) {
 				Tile tile = map.getTileAt(r, c);
 				tile.setElevation(ELEVATION);
 			}
 		}
-    	drawGridOnCanvas();
-    }
-    
-    @FXML
-    void actionResize(ActionEvent event) {
-    	TerrainMap map = App.getTerrainMap();
-    	TextInputDialog tidRows = new TextInputDialog(""+map.getNumRows());
-    	tidRows.setTitle("Resize");
-    	tidRows.setHeaderText("Enter new number of rows: ");
-    	tidRows.setContentText("Please enter a number 1..50:");
-    	Optional<String> resultRows = tidRows.showAndWait();
-    	
-    	try {
-	    	if (resultRows.isPresent()) {
-	    		String numRowsText = resultRows.get();
-	    		int newNumRows = Integer.parseInt(numRowsText);
-	
-	        	TextInputDialog tidCols = new TextInputDialog(""+map.getNumColumns());
-	        	tidCols.setTitle("Resize");
-	        	tidCols.setHeaderText("Enter new number of cols: ");
-	        	tidCols.setContentText("Please enter a number 1..50:");
-	        	Optional<String> resultCols = tidCols.showAndWait();
-	        	
-	        	if (resultCols.isPresent()) {
-	        		String numColsText = resultCols.get();
-	        		int newNumCols = Integer.parseInt(numColsText);
-	        		map.resize(newNumRows, newNumCols);
-	            	drawGridOnCanvas();
-	        	}    		
-	    	}
-    	} catch (NumberFormatException ex) {
-    		new Alert(AlertType.WARNING, "Please enter a valid number.");
-    	}
-    }
-    
+		drawGridOnCanvas();
+	}
+
+	@FXML
+	void actionResize(ActionEvent event) {
+		TerrainMap map = App.getTerrainMap();
+		TextInputDialog tidRows = new TextInputDialog("" + map.getNumRows());
+		tidRows.setTitle("Resize");
+		tidRows.setHeaderText("Enter new number of rows: ");
+		tidRows.setContentText("Please enter a number 1..50:");
+		Optional<String> resultRows = tidRows.showAndWait();
+
+		try {
+			if (resultRows.isPresent()) {
+				String numRowsText = resultRows.get();
+				int newNumRows = Integer.parseInt(numRowsText);
+
+				TextInputDialog tidCols = new TextInputDialog("" + map.getNumColumns());
+				tidCols.setTitle("Resize");
+				tidCols.setHeaderText("Enter new number of cols: ");
+				tidCols.setContentText("Please enter a number 1..50:");
+				Optional<String> resultCols = tidCols.showAndWait();
+
+				if (resultCols.isPresent()) {
+					String numColsText = resultCols.get();
+					int newNumCols = Integer.parseInt(numColsText);
+					map.resize(newNumRows, newNumCols);
+					drawGridOnCanvas();
+				}
+			}
+		} catch (NumberFormatException ex) {
+			new Alert(AlertType.WARNING, "Please enter a valid number.");
+		}
+	}
+
 	void drawGridOnCanvas() {
 		TerrainMap map = App.getTerrainMap();
 		GraphicsContext gc = tileGridCanvas.getGraphicsContext2D();
@@ -286,7 +287,7 @@ public class TileEditorController {
 				Tile tile = map.getTileAt(r, c);
 				int elevation = tile.getElevation();
 				ArrayList<Tile> selectedTiles = getSelectedTilesFromSelectionTool();
-				if(selectedTiles.contains(tile)) {
+				if (selectedTiles.contains(tile)) {
 					gc.setStroke(Color.BLUE);
 				} else {
 					gc.setStroke(Color.FORESTGREEN);
@@ -296,13 +297,13 @@ public class TileEditorController {
 				gc.setFill(color); // should depend on tile's elevation
 				double x = tileSize * c;
 				double y = tileSize * r;
-				gc.strokeRect(x+1, y+1, tileSize - 2, tileSize - 2);
-				gc.fillRect(x+1, y+1, tileSize - 2, tileSize - 2);
+				gc.strokeRect(x + 1, y + 1, tileSize - 2, tileSize - 2);
+				gc.fillRect(x + 1, y + 1, tileSize - 2, tileSize - 2);
 				if (tile.equals(hoverTile)) {
 					gc.setStroke(Color.RED);
-					gc.strokeRect(x+2, y+2, tileSize - 4, tileSize - 4);
-				} 
-				
+					gc.strokeRect(x + 2, y + 2, tileSize - 4, tileSize - 4);
+				}
+
 				if (showHeightCheckBox.isSelected()) {
 					if (elevation > 150) {
 						gc.setFill(Color.BLACK);
@@ -336,11 +337,18 @@ public class TileEditorController {
 	Slider getElevationSlider() {
 		return elevationSlider;
 	}
-	
+
 	public void restoreState(State terrainmapState) {
 		terrainmapState.restore();
 		drawGridOnCanvas();
 	}
-
 	
+	@FXML
+    void activateToolFill(ActionEvent event) {
+		currentTool = new FillMouseTool(this);
+		drawGridOnCanvas();
+    }
+	
+	
+
 }

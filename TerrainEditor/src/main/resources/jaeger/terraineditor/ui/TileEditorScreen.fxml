@@ -16,7 +16,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1" fx:controller="jaeger.terraineditor.ui.TileEditorController">
+<BorderPane xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="jaeger.terraineditor.ui.TileEditorController">
    <center>
       <BorderPane>
          <top>
@@ -32,6 +32,7 @@
                         </ToggleButton>
                         <ToggleButton fx:id="toolButtonSelect" mnemonicParsing="false" onAction="#activateToolSelect" text="Select" toggleGroup="$toolButtonToggleGroup" />
                         <ToggleButton fx:id="toolButtonDeselectTiles" mnemonicParsing="false" onAction="#deselectAllAction" text="Deselect Tiles" toggleGroup="$toolButtonToggleGroup" />
+                        <ToggleButton fx:id="fillHeightTool" mnemonicParsing="false" onAction="#activateToolFill" text="Fill Height" toggleGroup="$toolButtonToggleGroup" />
                      </children>
                   </HBox>
                   <HBox spacing="20.0">
