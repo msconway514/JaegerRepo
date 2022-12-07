@@ -1,5 +1,6 @@
 package jaeger.terraineditor.ui;
 
+import jaeger.terraineditor.datamodel.UndoRedoHandler;
 import javafx.scene.input.MouseEvent;
 
 public abstract class MouseTool {

@@ -195,31 +195,9 @@ public class TerrainMap implements Cloneable{
 			}
 			return clone;
 		}catch(CloneNotSupportedException e) {
-			e.printStackTrace();
-			return null;
+			throw new IllegalStateException("This shouldn't happen.");
 		}
 	}
 	
-	public State createMemento() {
-		return new State();
-	}
-	
-//	public void restoreState(State terrainmapState) {
-//		terrainmapState.restore();
-//		//drawGridOnCanvas();
-//	}
 
-	public class State{
-		private TerrainMap map;
-		
-		public State() {
-			map = (TerrainMap) App.getTerrainMap().clone();
-		}
-		
-		public void restore() {
-			App.setTerrainMap((TerrainMap) map.clone());
-			
-		}
-	}
-	
 }

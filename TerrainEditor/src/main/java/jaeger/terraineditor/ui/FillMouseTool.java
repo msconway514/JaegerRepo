@@ -1,6 +1,7 @@
 package jaeger.terraineditor.ui;
 
 import jaeger.terraineditor.datamodel.Tile;
+import jaeger.terraineditor.datamodel.UndoRedoHandler;
 import javafx.scene.input.MouseEvent;
 
 public class FillMouseTool extends MouseTool {
@@ -37,6 +38,7 @@ public class FillMouseTool extends MouseTool {
 				}
 			}
 		}
+		controller.getUndoRedoHandler().saveState();
 		controller.drawGridOnCanvas();
 	}
 }

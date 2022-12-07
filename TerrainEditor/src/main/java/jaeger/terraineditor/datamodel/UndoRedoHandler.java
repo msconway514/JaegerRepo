@@ -2,28 +2,29 @@ package jaeger.terraineditor.datamodel;
 import java.util.Stack;
 
 import jaeger.terraineditor.ui.App;
+import jaeger.terraineditor.ui.TileEditorController;
 
 //import csc305sample.drawingapp.DrawingCanvas;
 
 
 
 public class UndoRedoHandler {
-	private Stack<TerrainMap.State> undoStack, redoStack;
+	private Stack<TileEditorController.State> undoStack, redoStack;
 	// invariant: The top state of the undoStack always is a copy of the
 	// current state of the canvas.
-	private TerrainMap map;
+	private TileEditorController controller;
 	
 	
-	public UndoRedoHandler(TerrainMap map) {
-		undoStack = new Stack<TerrainMap.State>();
-		redoStack = new Stack<TerrainMap.State>();
-		this.map = map;
+	public UndoRedoHandler(TileEditorController controller) {
+		undoStack = new Stack<TileEditorController.State>();
+		redoStack = new Stack<TileEditorController.State>();
+		this.controller = controller;
 		// store the initial state of the canvas on the undo stack
-		undoStack.push(map.createMemento());
+		undoStack.push(controller.createMemento());
 	}
 	
 	public void saveState() {
-		TerrainMap.State terrainMapState = map.createMemento();
+		TileEditorController.State terrainMapState = controller.createMemento();
 		undoStack.push(terrainMapState);
 		redoStack.clear();
 	}
@@ -33,9 +34,9 @@ public class UndoRedoHandler {
 		if (undoStack.size() == 1) // only the current state is on the stack
 			return;
 
-		TerrainMap.State terrainMapState = undoStack.pop();
+		TileEditorController.State terrainMapState = undoStack.pop();
 		redoStack.push(terrainMapState);
-//		map.restoreState(undoStack.peek());
+		controller.restoreState(undoStack.peek());
 	}
 	
 	
@@ -43,9 +44,9 @@ public class UndoRedoHandler {
 		if (redoStack.isEmpty())
 			return;
 
-		TerrainMap.State terrainMapState = redoStack.pop();
+		TileEditorController.State terrainMapState = redoStack.pop();
 		undoStack.push(terrainMapState);
-//		map.restoreState(terrainMapState);
+		controller.restoreState(terrainMapState);
 	}
 	
 	

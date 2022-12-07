@@ -1,6 +1,7 @@
 package jaeger.terraineditor.ui;
 
 import jaeger.terraineditor.datamodel.Tile;
+import jaeger.terraineditor.datamodel.UndoRedoHandler;
 import javafx.scene.input.MouseEvent;
 
 public class HeightPenMouseTool extends MouseTool {
@@ -32,8 +33,13 @@ public class HeightPenMouseTool extends MouseTool {
 	private void applyPen(MouseEvent event) {
 		Tile tileToEdit = controller.getTile(event.getX(), event.getY());
 		if (tileToEdit != null) {
-			tileToEdit.setElevation((int) controller.getElevationSlider().getValue());
-			controller.drawGridOnCanvas();
+			int oldElevation = tileToEdit.getElevation();
+			int newElevation = (int) controller.getElevationSlider().getValue();
+			if (oldElevation != newElevation) {
+				tileToEdit.setElevation(newElevation);			
+				controller.getUndoRedoHandler().saveState();
+				controller.drawGridOnCanvas();
+			}
 		}
 	}
 	

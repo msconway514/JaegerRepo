@@ -10,6 +10,7 @@ import jaeger.terraineditor.datamodel.OBJExporter;
 import jaeger.terraineditor.datamodel.TerrainMap;
 import jaeger.terraineditor.datamodel.TerrainMapIO;
 import jaeger.terraineditor.datamodel.Tile;
+import jaeger.terraineditor.datamodel.UndoRedoHandler;
 import jaeger.terraineditor.ui.App.State;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
@@ -34,6 +35,7 @@ public class TileEditorController {
 	private Tile hoverTile;
 	private MouseTool currentTool;
 	private final int ELEVATION = 50;
+	private UndoRedoHandler undoRedoHandler;
 
 	@FXML
 	private ToggleGroup ToolButtonGroup;
@@ -69,6 +71,7 @@ public class TileEditorController {
 		currentTool = new HeightPenMouseTool(this);
 		elevationSlider.valueProperty()
 				.addListener((observable, oldValue, newValue) -> handleElevationSliderChange(oldValue, newValue));
+		undoRedoHandler = new UndoRedoHandler(this);
 	}
 
 	private void handleElevationSliderChange(Number oldValue, Number newValue) {
@@ -77,6 +80,12 @@ public class TileEditorController {
 			selectedTile.setElevation((int) getElevationSlider().getValue());
 		}
 		drawGridOnCanvas();
+	}
+	@FXML
+	private void sliderMouseReleasedAction(MouseEvent event) {
+		if (!getSelectedTilesFromSelectionTool().isEmpty()) {
+			undoRedoHandler.saveState();
+		}
 	}
 
 	private ArrayList<Tile> getSelectedTilesFromSelectionTool() {
@@ -168,6 +177,7 @@ public class TileEditorController {
 	void randomizeAction(ActionEvent event) {
 		TerrainMap map = App.getTerrainMap();
 		map.randomize();
+		undoRedoHandler.saveState();
 		drawGridOnCanvas();
 	}
 
@@ -175,6 +185,7 @@ public class TileEditorController {
 	void smoothAction(ActionEvent event) {
 		TerrainMap map = App.getTerrainMap();
 		map.smooth();
+		undoRedoHandler.saveState();
 		drawGridOnCanvas();
 	}
 
@@ -268,6 +279,8 @@ public class TileEditorController {
 					String numColsText = resultCols.get();
 					int newNumCols = Integer.parseInt(numColsText);
 					map.resize(newNumRows, newNumCols);
+					undoRedoHandler.saveState();
+
 					drawGridOnCanvas();
 				}
 			}
@@ -338,17 +351,48 @@ public class TileEditorController {
 		return elevationSlider;
 	}
 
+	@FXML
+	void activateToolFill(ActionEvent event) {
+		currentTool = new FillMouseTool(this);
+		drawGridOnCanvas();
+	}
+
+
+	public UndoRedoHandler getUndoRedoHandler() {
+		return undoRedoHandler;
+	}
+
+	
+	@FXML
+	void undoAction(ActionEvent event) {
+		getUndoRedoHandler().undo();
+	}
+
+	@FXML
+	void redoAction(ActionEvent event) {
+		getUndoRedoHandler().redo();
+	}
+
+	public State createMemento() {
+		return new State();
+	}
+
 	public void restoreState(State terrainmapState) {
 		terrainmapState.restore();
 		drawGridOnCanvas();
 	}
-	
-	@FXML
-    void activateToolFill(ActionEvent event) {
-		currentTool = new FillMouseTool(this);
-		drawGridOnCanvas();
-    }
-	
-	
+
+	public class State {
+		private TerrainMap map;
+
+		public State() {
+			map = (TerrainMap) App.getTerrainMap().clone();
+		}
+
+		public void restore() {
+			App.setTerrainMap((TerrainMap) map.clone());
+
+		}
+	}
 
 }

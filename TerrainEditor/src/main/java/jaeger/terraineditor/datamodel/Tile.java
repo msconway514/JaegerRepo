@@ -2,7 +2,7 @@ package jaeger.terraineditor.datamodel;
 
 
 
-public class Tile {
+public class Tile implements Cloneable {
 	
 	private int elevation;
 	private int row;
@@ -36,8 +36,7 @@ public class Tile {
 			Tile clone = (Tile) super.clone();
 			return clone;
 		}catch(CloneNotSupportedException e) {
-			e.printStackTrace();
-			return null;
+			throw new IllegalStateException("This should never happen.");
 		}
 	}
 	

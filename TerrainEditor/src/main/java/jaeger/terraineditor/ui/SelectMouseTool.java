@@ -3,6 +3,7 @@ package jaeger.terraineditor.ui;
 import java.util.ArrayList;
 
 import jaeger.terraineditor.datamodel.Tile;
+import jaeger.terraineditor.datamodel.UndoRedoHandler;
 import javafx.scene.input.MouseEvent;
 
 public class SelectMouseTool extends MouseTool {
