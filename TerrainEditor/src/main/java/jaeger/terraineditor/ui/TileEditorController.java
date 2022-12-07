@@ -261,7 +261,7 @@ public class TileEditorController {
 		TextInputDialog tidRows = new TextInputDialog("" + map.getNumRows());
 		tidRows.setTitle("Resize");
 		tidRows.setHeaderText("Enter new number of rows: ");
-		tidRows.setContentText("Please enter a number 1..50:");
+		tidRows.setContentText("Please enter a number 1-50:");
 		Optional<String> resultRows = tidRows.showAndWait();
 
 		try {
@@ -272,13 +272,17 @@ public class TileEditorController {
 				TextInputDialog tidCols = new TextInputDialog("" + map.getNumColumns());
 				tidCols.setTitle("Resize");
 				tidCols.setHeaderText("Enter new number of cols: ");
-				tidCols.setContentText("Please enter a number 1..50:");
+				tidCols.setContentText("Please enter a number 1-50:");
 				Optional<String> resultCols = tidCols.showAndWait();
 
 				if (resultCols.isPresent()) {
 					String numColsText = resultCols.get();
 					int newNumCols = Integer.parseInt(numColsText);
-					map.resize(newNumRows, newNumCols);
+					if (newNumRows > 0 && newNumCols > 0 && newNumRows < 51 && newNumCols < 51) {
+						map.resize(newNumRows, newNumCols);
+					}else {
+						new Alert(AlertType.WARNING, "Please enter a valid number 1-50.");
+					}
 					undoRedoHandler.saveState();
 
 					drawGridOnCanvas();
