@@ -17,11 +17,20 @@ public class SelectMouseTool extends MouseTool {
 	public ArrayList<Tile> getSelectedTiles() {
 		return selectedTiles;	
 	}
+	
+	public void deselectAll() {
+		selectedTiles.clear();
+	}
 
 	@Override
 	public void mousePressed(MouseEvent event) {
 		Tile tileToEdit = controller.getTile(event.getX(), event.getY());
-		selectedTiles.add(tileToEdit);
+		if (selectedTiles.contains(tileToEdit)) {
+			selectedTiles.remove(tileToEdit);
+		} else {
+			selectedTiles.add(tileToEdit);
+		}
+		
 		controller.drawGridOnCanvas();
 	}
 

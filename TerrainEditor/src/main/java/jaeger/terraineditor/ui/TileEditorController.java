@@ -34,8 +34,6 @@ public class TileEditorController {
 	private Tile hoverTile;
 	private MouseTool currentTool;
 	private final int ELEVATION = 50;
-	private ArrayList<Tile> selectedTiles = null;
-	//private SelectMouseTool selectMouseTool = new SelectMouseTool(this);
 
 	@FXML
 	private ToggleGroup ToolButtonGroup;
@@ -56,6 +54,8 @@ public class TileEditorController {
 	private ToggleButton toolButtonSelect;
 	@FXML
 	private ToggleGroup toolButtonToggleGroup;
+	@FXML
+	private ToggleButton toolButtonDeselectTiles;
 
 
 	// FXML initializer and event handlers
@@ -71,24 +71,39 @@ public class TileEditorController {
 
 	private void handleElevationSliderChange(Number oldValue, Number newValue) {
 		// if you're on the selection tool, then change the grid cells?
-		if(toolButtonSelect.isSelected()) {
-			//activateToolSelect();
-			ArrayList<Tile> selectedTiles = ((SelectMouseTool) currentTool).getSelectedTiles();
-			for (Tile selectedTile:selectedTiles){
-				selectedTile.setElevation((int) getElevationSlider().getValue());
-				drawGridOnCanvas();
-			}
+		for (Tile selectedTile : getSelectedTilesFromSelectionTool()) {
+			selectedTile.setElevation((int) getElevationSlider().getValue());
 		}
+		drawGridOnCanvas();
+	}
+	
+	private ArrayList<Tile> getSelectedTilesFromSelectionTool() {
+		if (currentTool instanceof SelectMouseTool) {
+			return ((SelectMouseTool) currentTool).getSelectedTiles();
+		} else {
+			return new ArrayList<Tile>(); // if the selection tool is not active, then no tiles should be selected.
+		}
+		
 	}
 
 	@FXML
 	void activateToolHeightPen(ActionEvent event) {
 		currentTool = new HeightPenMouseTool(this);
+		drawGridOnCanvas();
 	}
 
 	@FXML
 	void activateToolSelect(ActionEvent event) {
 		currentTool = new SelectMouseTool(this);
+		drawGridOnCanvas();
+	}
+	
+	@FXML
+	void deselectAllAction(ActionEvent event) {
+		if (currentTool instanceof SelectMouseTool) {
+			((SelectMouseTool)currentTool).deselectAll();
+		}
+		drawGridOnCanvas();
 	}
 
 	@FXML
@@ -270,14 +285,10 @@ public class TileEditorController {
 			for (int c = 0; c < map.getNumColumns(); c++) {
 				Tile tile = map.getTileAt(r, c);
 				int elevation = tile.getElevation();
-				if (tile.equals(hoverTile)) {
-					gc.setStroke(Color.RED);
-				}
-				else if (selectedTiles != null){
-					if(selectedTiles.contains(tile)) {
-						gc.setStroke(Color.BLUE);
-					}
-				}else {
+				ArrayList<Tile> selectedTiles = getSelectedTilesFromSelectionTool();
+				if(selectedTiles.contains(tile)) {
+					gc.setStroke(Color.BLUE);
+				} else {
 					gc.setStroke(Color.FORESTGREEN);
 				}
 				int rgbVal = tile.getElevation();
@@ -285,8 +296,13 @@ public class TileEditorController {
 				gc.setFill(color); // should depend on tile's elevation
 				double x = tileSize * c;
 				double y = tileSize * r;
-				gc.strokeRect(x, y, tileSize - 2, tileSize - 2);
-				gc.fillRect(x, y, tileSize - 2, tileSize - 2);
+				gc.strokeRect(x+1, y+1, tileSize - 2, tileSize - 2);
+				gc.fillRect(x+1, y+1, tileSize - 2, tileSize - 2);
+				if (tile.equals(hoverTile)) {
+					gc.setStroke(Color.RED);
+					gc.strokeRect(x+2, y+2, tileSize - 4, tileSize - 4);
+				} 
+				
 				if (showHeightCheckBox.isSelected()) {
 					if (elevation > 150) {
 						gc.setFill(Color.BLACK);
