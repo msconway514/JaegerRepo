@@ -8,6 +8,7 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
+import java.io.File;
 import java.io.IOException;
 
 import jaeger.terraineditor.datamodel.TerrainMap;
@@ -120,6 +121,7 @@ public class App extends Application {
      * @param args
      */
     public static void main(String[] args) {
+
         launch();
     }
     

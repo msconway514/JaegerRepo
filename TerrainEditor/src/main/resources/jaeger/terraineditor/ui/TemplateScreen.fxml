@@ -69,10 +69,15 @@
       </HBox>
    </center>
    <top>
-      <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Templates Available to Load" BorderPane.alignment="CENTER">
-         <font>
-            <Font size="25.0" />
-         </font>
-      </Text>
+      <HBox prefHeight="100.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+         <children>
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Templates Available " textAlignment="CENTER">
+               <font>
+                  <Font size="35.0" />
+               </font>
+            </Text>
+            <Button fx:id="exitButton" mnemonicParsing="false" onAction="#exitButtonAction" text="Exit" textAlignment="RIGHT" />
+         </children>
+      </HBox>
    </top>
 </BorderPane>
