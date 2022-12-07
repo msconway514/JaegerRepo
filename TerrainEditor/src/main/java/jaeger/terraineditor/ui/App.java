@@ -61,9 +61,10 @@ public class App extends Application {
 			BorderPane root = (BorderPane) loadFXML("ThreeDimensionalViewScreen");
 			Scene scene = new Scene(root, root.getPrefWidth(), root.getPrefHeight());
 			threeDimensional.setTitle("3D View Screen");
-			threeDimensional.setScene(scene);
-			threeDimensional.show();
-			//ThreeDimensionalViewController.setThreeDimensionalStage(threeDimensional);
+//			threeDimensional.setScene(scene);
+//			threeDimensional.show();
+			ThreeDimensionalViewController threeDimensionalViewController = new ThreeDimensionalViewController();
+			threeDimensionalViewController.start(threeDimensional);
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
