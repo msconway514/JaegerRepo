@@ -152,7 +152,7 @@ public class TerrainMap implements Cloneable{
 	 * @param colIndex- the index of the column the tile is in
 	 * @return- true if the tile is in the terrain map
 	 */
-	private boolean isLocationInGrid(int rowIndex, int colIndex) {
+	public boolean isLocationInGrid(int rowIndex, int colIndex) {
 		if ((rowIndex < 0) || (rowIndex >= this.getNumRows())) {
 			return false;
 		} else if ((colIndex < 0) || (colIndex >= this.getNumColumns())) {

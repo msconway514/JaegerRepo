@@ -81,6 +81,7 @@ public class TileEditorController {
 		}
 		drawGridOnCanvas();
 	}
+
 	@FXML
 	private void sliderMouseReleasedAction(MouseEvent event) {
 		if (!getSelectedTilesFromSelectionTool().isEmpty()) {
@@ -280,7 +281,7 @@ public class TileEditorController {
 					int newNumCols = Integer.parseInt(numColsText);
 					if (newNumRows > 0 && newNumCols > 0 && newNumRows < 51 && newNumCols < 51) {
 						map.resize(newNumRows, newNumCols);
-					}else {
+					} else {
 						new Alert(AlertType.WARNING, "Please enter a valid number 1-50.");
 					}
 					undoRedoHandler.saveState();
@@ -356,17 +357,21 @@ public class TileEditorController {
 	}
 
 	@FXML
+	void areaActionButton(ActionEvent event) {
+		currentTool = new BigAreaMouseTool(this);
+		drawGridOnCanvas();
+	}
+
+	@FXML
 	void activateToolFill(ActionEvent event) {
 		currentTool = new FillMouseTool(this);
 		drawGridOnCanvas();
 	}
 
-
 	public UndoRedoHandler getUndoRedoHandler() {
 		return undoRedoHandler;
 	}
 
-	
 	@FXML
 	void undoAction(ActionEvent event) {
 		getUndoRedoHandler().undo();

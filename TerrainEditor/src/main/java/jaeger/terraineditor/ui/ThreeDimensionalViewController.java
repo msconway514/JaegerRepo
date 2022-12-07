@@ -1,5 +1,6 @@
 package jaeger.terraineditor.ui;
 
+import jaeger.terraineditor.datamodel.TerrainMap;
 import javafx.application.Application;
 import javafx.beans.property.DoubleProperty;
 import javafx.beans.property.SimpleDoubleProperty;
@@ -33,11 +34,19 @@ public class ThreeDimensionalViewController extends Application {
 
 	@Override
 	public void start(Stage primaryStage) {
-		Box box = new Box(50, 10, 25);
 
 		SmartGroup group = new SmartGroup();
-		group.getChildren().add(box);
 
+		TerrainMap map = App.getTerrainMap();
+		for (int rowIndex = 0; rowIndex < map.getNumRows(); rowIndex++) {
+			for (int colIndex = 0; colIndex < map.getNumColumns(); colIndex++) {
+				Box box = new Box(50, 10, 25); //
+//				box.translateXProperty().set(x);
+//				box.translateYProperty().set(y);
+//				box.translateZProperty().set(z);
+				group.getChildren().add(box);
+			}
+		}
 		Camera camera = new PerspectiveCamera();
 		Scene scene = new Scene(group, WIDTH, HEIGHT);
 		scene.setFill(Color.SILVER);
@@ -72,7 +81,6 @@ public class ThreeDimensionalViewController extends Application {
 			}
 		});
 
-		
 		primaryStage.setScene(scene);
 		primaryStage.show();
 	}
