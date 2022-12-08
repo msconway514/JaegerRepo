@@ -6,23 +6,49 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="500.0" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1" fx:controller="jaeger.terraineditor.ui.AboutScreenController">
    <top>
-      <Label text=" Team Jaeger" BorderPane.alignment="CENTER">
-         <font>
-            <Font size="28.0" />
-         </font>
-         <graphic>
+      <HBox BorderPane.alignment="CENTER">
+         <children>
             <ImageView fitHeight="176.0" fitWidth="324.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@jaeger.jpg" />
                </image>
             </ImageView>
-         </graphic>
-      </Label>
+            <VBox alignment="CENTER">
+               <children>
+                  <Label alignment="CENTER" text="Team Jaeger" textAlignment="CENTER">
+                     <font>
+                        <Font size="22.0" />
+                     </font>
+                  </Label>
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Project Supervisor: Forest Stonedahl">
+                     <VBox.margin>
+                        <Insets />
+                     </VBox.margin>
+                  </Text>
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="CSC 305" />
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Augustana College" />
+               </children>
+               <HBox.margin>
+                  <Insets left="5.0" right="5.0" />
+               </HBox.margin>
+            </VBox>
+            <ImageView fitHeight="187.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@STONEDAHL%20JAEGER.png" />
+               </image>
+               <HBox.margin>
+                  <Insets top="15.0" />
+               </HBox.margin>
+            </ImageView>
+         </children>
+      </HBox>
    </top>
    <bottom>
       <Button fx:id="exitButton" alignment="BOTTOM_LEFT" contentDisplay="BOTTOM" mnemonicParsing="false" onAction="#exitAboutScreen" text="EXIT" BorderPane.alignment="CENTER">
@@ -39,6 +65,18 @@
       </ImageView>
    </right>
    <left>
-      <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Git Ninja: Max Robertson          SCRUM Master: Leandra Gottschalk Product Owner: Maya Conway         QA Testing Maven: Logan Hansen    --------Image credits: Jaeger Photo by Jerry Kirkhart on Flickr" textAlignment="CENTER" wrappingWidth="200.0" BorderPane.alignment="CENTER" />
+      <VBox alignment="CENTER" BorderPane.alignment="CENTER">
+         <children>
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Git Ninja: Max Robertson         SCRUM Master: Leandra Gottschalk Product Owner: Maya Conway         QA Testing Maven: Logan Hansen" wrappingWidth="200.0">
+               <VBox.margin>
+                  <Insets top="70.0" />
+               </VBox.margin>
+            </Text>
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Special Thanks:" />
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Jaeger Photo by Jerry Kirkhart on Flickr" />
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="3D code help from Afsal Villan" />
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Undo/Redo code help from Dale Skrien" />
+         </children>
+      </VBox>
    </left>
 </BorderPane>

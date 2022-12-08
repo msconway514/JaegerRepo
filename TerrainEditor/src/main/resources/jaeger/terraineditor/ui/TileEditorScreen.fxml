@@ -100,7 +100,7 @@
       <HBox spacing="20.0" BorderPane.alignment="CENTER">
          <children>
             <CheckBox fx:id="showHeightCheckBox" mnemonicParsing="false" onAction="#showHeightAction" text="Show Tile Height" />
-            <ToggleButton fx:id="switchViewButton" mnemonicParsing="false" onAction="#switchViewAction" text="Toggle View">
+            <ToggleButton fx:id="switchViewButton" mnemonicParsing="false" onAction="#switchViewAction" text="3D View">
                <HBox.margin>
                   <Insets />
                </HBox.margin>
