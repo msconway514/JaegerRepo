@@ -25,6 +25,9 @@ public class ThreeDimensionalViewController extends Application {
 
 	private static final float WIDTH = 1400;
 	private static final float HEIGHT = 1000;
+	public static final double BASE_THICKNESS_IN_MM = 5;
+	public static final double SQUARE_SIZE_IN_MM = 30;
+	public static final double MAX_ELEVATION_IN_MM = 60;
 
 	private double anchorX, anchorY;
 	private double anchorAngleX = 0;
@@ -40,15 +43,17 @@ public class ThreeDimensionalViewController extends Application {
 		TerrainMap map = App.getTerrainMap();
 		for (int rowIndex = 0; rowIndex < map.getNumRows(); rowIndex++) {
 			for (int colIndex = 0; colIndex < map.getNumColumns(); colIndex++) {
-				Box box = new Box(50, 10, 25); //
-//				box.translateXProperty().set(x);
-//				box.translateYProperty().set(y);
-//				box.translateZProperty().set(z);
+				int elevation = (map.getTileAt(rowIndex, colIndex).getElevation());
+				double elevationInMM = ( ((double) elevation / TerrainMap.MAX_ELEVATION) * MAX_ELEVATION_IN_MM) + BASE_THICKNESS_IN_MM;
+				Box box = new Box(SQUARE_SIZE_IN_MM, SQUARE_SIZE_IN_MM, elevationInMM); //size 
+				box.translateXProperty().set((SQUARE_SIZE_IN_MM/2) * colIndex);
+				box.translateYProperty().set((SQUARE_SIZE_IN_MM/2) * rowIndex);
+				box.translateZProperty().set(elevationInMM-(elevationInMM/2));
 				group.getChildren().add(box);
 			}
 		}
 		Camera camera = new PerspectiveCamera();
-		Scene scene = new Scene(group, WIDTH, HEIGHT);
+		Scene scene = new Scene(group, WIDTH, HEIGHT, true);
 		scene.setFill(Color.SILVER);
 		scene.setCamera(camera);
 
