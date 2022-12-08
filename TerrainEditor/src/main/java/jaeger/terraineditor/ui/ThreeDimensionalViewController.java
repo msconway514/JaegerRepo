@@ -24,11 +24,11 @@ import javafx.stage.Stage;
  */
 public class ThreeDimensionalViewController extends Application {
 
-	private static final float WIDTH = 1400;
-	private static final float HEIGHT = 1000;
+	private static final float WIDTH = 1000;
+	private static final float HEIGHT = 700;
 	public static final double BASE_THICKNESS_IN_MM = 5;
-	public static final double SQUARE_SIZE_IN_MM = 30;
-	public static final double MAX_ELEVATION_IN_MM = 60;
+	//public static final double SQUARE_SIZE_IN_MM = 30;
+	//public static final double MAX_ELEVATION_IN_MM = 60;
 
 	private double anchorX, anchorY;
 	private double anchorAngleX = 0;
@@ -42,14 +42,20 @@ public class ThreeDimensionalViewController extends Application {
 		SmartGroup group = new SmartGroup();
 
 		TerrainMap map = App.getTerrainMap();
+		
+		double biggerDimension = Math.max(map.getNumRows(), map.getNumColumns());
+		double squareSizeInMM = 1000 / biggerDimension;
+		double maxElevationInMM = squareSizeInMM * 2;
+		double baseThicknessInMM = squareSizeInMM / 6;
+				
 		for (int rowIndex = 0; rowIndex < map.getNumRows(); rowIndex++) {
 			for (int colIndex = 0; colIndex < map.getNumColumns(); colIndex++) {
 				int elevation = (map.getTileAt(rowIndex, colIndex).getElevation());
-				double elevationInMM = ( ((double) elevation / TerrainMap.MAX_ELEVATION) * MAX_ELEVATION_IN_MM) + BASE_THICKNESS_IN_MM;
-				Box box = new Box(SQUARE_SIZE_IN_MM, SQUARE_SIZE_IN_MM, elevationInMM); //size 
-				box.translateXProperty().set((SQUARE_SIZE_IN_MM/2) * colIndex);
-				box.translateYProperty().set((SQUARE_SIZE_IN_MM/2) * rowIndex);
-				box.translateZProperty().set(elevationInMM-(elevationInMM/2));
+				double elevationInMM = ( ((double) elevation / TerrainMap.MAX_ELEVATION) * maxElevationInMM) + baseThicknessInMM;
+				Box box = new Box(squareSizeInMM, squareSizeInMM, elevationInMM); //size 
+				box.translateXProperty().set(squareSizeInMM * colIndex - (map.getNumColumns()/2) * squareSizeInMM);
+				box.translateYProperty().set(squareSizeInMM * rowIndex - (map.getNumRows()/2) * squareSizeInMM);
+				box.translateZProperty().set(-1 * (elevationInMM-(elevationInMM/2)));
 				group.getChildren().add(box);
 			}
 		}
@@ -60,7 +66,7 @@ public class ThreeDimensionalViewController extends Application {
 
 		group.translateXProperty().set(WIDTH / 2);
 		group.translateYProperty().set(HEIGHT / 2);
-		group.translateZProperty().set(-1500);
+		group.translateZProperty().set(1000);
 
 		initMouseControl(group, scene, primaryStage);
 

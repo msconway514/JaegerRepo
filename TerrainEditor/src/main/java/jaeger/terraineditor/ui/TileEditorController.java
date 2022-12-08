@@ -42,7 +42,7 @@ public class TileEditorController {
 	@FXML
 	private CheckBox showHeightCheckBox;
 	@FXML
-	private ToggleButton switchViewButton;
+	private Button switchViewButton;
 	@FXML
 	private Slider elevationSlider;
 	@FXML
