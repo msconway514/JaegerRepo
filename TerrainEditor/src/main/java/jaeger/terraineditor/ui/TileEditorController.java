@@ -367,6 +367,12 @@ public class TileEditorController {
 		currentTool = new FillMouseTool(this);
 		drawGridOnCanvas();
 	}
+	
+	 @FXML
+	    void actionHighlightFillTool(ActionEvent event) {
+		 currentTool = new MouseDragFillTool(this);
+			drawGridOnCanvas();
+	    }
 
 	public UndoRedoHandler getUndoRedoHandler() {
 		return undoRedoHandler;
@@ -403,5 +409,7 @@ public class TileEditorController {
 
 		}
 	}
+	
+	
 
 }

@@ -39,7 +39,7 @@ public class HeightPenMouseTool extends MouseTool {
 				tileToEdit.setElevation(newElevation);			
 				controller.getUndoRedoHandler().saveState();
 				controller.drawGridOnCanvas();
-			}
+			} 
 		}
 	}
 }
