@@ -37,26 +37,27 @@ public class BigAreaMouseTool extends MouseTool {
 		Tile mainTile = controller.getTile(event.getX(), event.getY());
 		int colIndex = mainTile.getColumn();
 		int rowIndex = mainTile.getRow();
-		mainTile.setElevation((int) controller.getElevationSlider().getValue());
+		int elevation = (int) controller.getElevationSlider().getValue();
+		mainTile.setElevation(elevation);
 			
 		for (int count = -1; count < 2; count++) {
 			if (App.getTerrainMap().isLocationInGrid(rowIndex - 1, count + colIndex)) {
 				Tile tempTile =App.getTerrainMap().getTileAt(rowIndex - 1, count + colIndex);
-				tempTile.setElevation((int) controller.getElevationSlider().getValue());
+				tempTile.setElevation(elevation);
 				
 			}
 		}
 		for (int count = -1; count < 2; count = count + 2) {
 			if (App.getTerrainMap().isLocationInGrid(rowIndex, colIndex + count)) {
 				Tile tempTile = App.getTerrainMap().getTileAt(rowIndex, colIndex + count);
-				tempTile.setElevation((int) controller.getElevationSlider().getValue());
+				tempTile.setElevation(elevation);
 				
 			}
 		}
 		for (int count = -1; count < 2; count++) {
 			if (App.getTerrainMap().isLocationInGrid(rowIndex + 1, colIndex + count)) {
 				Tile tempTile = App.getTerrainMap().getTileAt(rowIndex + 1, colIndex + count);
-				tempTile.setElevation((int) controller.getElevationSlider().getValue());
+				tempTile.setElevation(elevation);
 				
 			}
 		}
