@@ -27,7 +27,11 @@ public class FillMouseTool extends MouseTool {
 	@Override
 	public void mouseMoved(MouseEvent event) {
 	}
-
+	
+	/**
+	 * Sets all the selected tiles to be a specified elevation
+	 * @param event- mouse event
+	 */
 	private void fill(MouseEvent event) {
 		int tileHeightToEdit = controller.getTile(event.getX(), event.getY()).getElevation();
 		for (int rowIndex = 0; rowIndex < App.getTerrainMap().getNumRows(); rowIndex++) {

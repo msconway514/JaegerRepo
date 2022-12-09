@@ -30,6 +30,10 @@ public class HeightPenMouseTool extends MouseTool {
 
 	}
 	
+	/**
+	 * Sets a selected tile to be a specified elevation
+	 * @param event- mouse event
+	 */
 	private void applyPen(MouseEvent event) {
 		Tile tileToEdit = controller.getTile(event.getX(), event.getY());
 		if (tileToEdit != null) {

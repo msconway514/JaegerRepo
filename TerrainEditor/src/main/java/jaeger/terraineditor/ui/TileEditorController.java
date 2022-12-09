@@ -293,7 +293,10 @@ public class TileEditorController {
 			new Alert(AlertType.WARNING, "Please enter a valid number.");
 		}
 	}
-
+	
+	/**
+	 * Draws the terrain map grid on the canvas using the tile array
+	 */
 	void drawGridOnCanvas() {
 		TerrainMap map = App.getTerrainMap();
 		GraphicsContext gc = tileGridCanvas.getGraphicsContext2D();
@@ -333,14 +336,24 @@ public class TileEditorController {
 			}
 		}
 	}
-
+	
+	/**
+	 * Returns the tile at a given location
+	 * @param x- the x coordinate of the mouse
+	 * @param y- the y coordinate of the mouse
+	 * @return- the tile at the location specified
+	 */
 	Tile getTile(double x, double y) {
 		double tileSize = getTileSize();
 		int colNum = (int) (x / tileSize);
 		int rowNum = (int) (y / tileSize);
 		return App.getTerrainMap().getTileAt(rowNum, colNum);
 	}
-
+	
+	/**
+	 * Finds the size of the tiles
+	 * @return- the size of the tiles
+	 */
 	private double getTileSize() {
 		TerrainMap map = App.getTerrainMap();
 		double canvasWidth = tileGridCanvas.getWidth();
@@ -351,7 +364,11 @@ public class TileEditorController {
 		return tileSize;
 
 	}
-
+	
+	/**
+	 * Getter method for the elevation slider
+	 * @return- the elevation slider
+	 */
 	Slider getElevationSlider() {
 		return elevationSlider;
 	}
@@ -373,7 +390,11 @@ public class TileEditorController {
 		 currentTool = new MouseDragFillTool(this);
 			drawGridOnCanvas();
 	    }
-
+	 
+	/**
+	 * Getter method for the undo redo handler
+	 * @return- the undo redo handler
+	 */
 	public UndoRedoHandler getUndoRedoHandler() {
 		return undoRedoHandler;
 	}
@@ -387,7 +408,7 @@ public class TileEditorController {
 	void redoAction(ActionEvent event) {
 		getUndoRedoHandler().redo();
 	}
-
+	
 	public State createMemento() {
 		return new State();
 	}

@@ -40,7 +40,11 @@ public class MouseDragFillTool extends MouseTool {
 		// TODO Auto-generated method stub
 
 	}
-
+	
+	/**
+	 * Fills a highlighted area to a set elevation
+	 * @param event- mouse event 
+	 */
 	private void fillHighlightedArea(MouseEvent event) {
 		Tile endTile = controller.getTile(event.getX(), event.getY());
 		if (endTile != null) {

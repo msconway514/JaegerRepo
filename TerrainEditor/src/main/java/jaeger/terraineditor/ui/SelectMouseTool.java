@@ -9,16 +9,23 @@ import javafx.scene.input.MouseEvent;
 public class SelectMouseTool extends MouseTool {
 
 	private ArrayList<Tile> selectedTiles; 
-
+	
 	public SelectMouseTool(TileEditorController controller) {
 		super(controller);
 		selectedTiles = new ArrayList<>();
 	}
 	
+	/**
+	 * Getter method for the selected tiles
+	 * @return- an ArrayList of the selected tiles
+	 */
 	public ArrayList<Tile> getSelectedTiles() {
 		return selectedTiles;	
 	}
 	
+	/**
+	 * Deselects all of the selected tiles
+	 */
 	public void deselectAll() {
 		selectedTiles.clear();
 	}
