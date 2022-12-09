@@ -11,15 +11,15 @@ class TerrainMapTest {
 	
 	private TerrainMap makeSampleTerrainMap(){
 		TerrainMap map = new TerrainMap(3, 3);
-		map.getTileAt(1, 0).setElevation(5);
-		map.getTileAt(1, 1).setElevation(10);
-		map.getTileAt(1, 2).setElevation(15);
-		map.getTileAt(0, 1).setElevation(20);
-		map.getTileAt(0, 2).setElevation(25);
 		map.getTileAt(0, 0).setElevation(30);
+		map.getTileAt(0, 1).setElevation(5);
+		map.getTileAt(0, 2).setElevation(45);
+		map.getTileAt(1, 0).setElevation(20);
+		map.getTileAt(1, 1).setElevation(10);
+		map.getTileAt(1, 2).setElevation(40);
+		map.getTileAt(2, 0).setElevation(25);
+		map.getTileAt(2, 1).setElevation(15);
 		map.getTileAt(2, 2).setElevation(35);
-		map.getTileAt(2, 1).setElevation(40);
-		map.getTileAt(2, 0).setElevation(45);
 		return map;
 	}
 
@@ -27,6 +27,16 @@ class TerrainMapTest {
 	void testSmooth() {
 		TerrainMap map = makeSampleTerrainMap();
 		map.smooth();
+		assertEquals(16, map.getTileAt(0, 0).getElevation());
+		assertEquals(23, map.getTileAt(0, 1).getElevation());
+		assertEquals(30, map.getTileAt(0, 2).getElevation());
+		assertEquals(18, map.getTileAt(1, 0).getElevation());
+		assertEquals(24, map.getTileAt(1, 1).getElevation());
+		assertEquals(28, map.getTileAt(1, 2).getElevation());
+		assertEquals(21, map.getTileAt(2, 0).getElevation());
+		assertEquals(24, map.getTileAt(2, 1).getElevation());
+		assertEquals(28, map.getTileAt(2, 2).getElevation());
+		
 	}
 	
 	@Test
@@ -48,3 +58,5 @@ class TerrainMapTest {
 	}
 
 }
+
+

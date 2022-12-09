@@ -9,42 +9,35 @@ import javafx.scene.input.MouseEvent;
 public class SelectMouseTool extends MouseTool {
 
 	private ArrayList<Tile> selectedTiles; 
-	
+	private int startRowNum;
+	private int startColNum;
+
 	public SelectMouseTool(TileEditorController controller) {
 		super(controller);
 		selectedTiles = new ArrayList<>();
+		startRowNum = -1;
+		startColNum = -1;
 	}
 	
-	/**
-	 * Getter method for the selected tiles
-	 * @return- an ArrayList of the selected tiles
-	 */
 	public ArrayList<Tile> getSelectedTiles() {
 		return selectedTiles;	
 	}
 	
-	/**
-	 * Deselects all of the selected tiles
-	 */
 	public void deselectAll() {
 		selectedTiles.clear();
 	}
 
 	@Override
 	public void mousePressed(MouseEvent event) {
-		Tile tileToEdit = controller.getTile(event.getX(), event.getY());
-		if (selectedTiles.contains(tileToEdit)) {
-			selectedTiles.remove(tileToEdit);
-		} else {
-			selectedTiles.add(tileToEdit);
-		}
+		Tile startTile = controller.getTile(event.getX(), event.getY());
+		startColNum = startTile.getColumn();
+		startRowNum = startTile.getRow();
 		
-		controller.drawGridOnCanvas();
 	}
 
 	@Override
 	public void mouseReleased(MouseEvent event) {
-		
+		selectHighlightedArea(event);
 	}
 
 	@Override
@@ -55,6 +48,54 @@ public class SelectMouseTool extends MouseTool {
 	@Override
 	public void mouseMoved(MouseEvent event) {
 
+	}
+	
+	private void selectHighlightedArea(MouseEvent event) {
+		Tile endTile = controller.getTile(event.getX(), event.getY());
+		if (endTile != null) {
+			int endRowNum = endTile.getRow();
+			int endColNum = endTile.getColumn();
+			int lowRowNum = -1;
+			int highRowNum = -1;
+			int lowColNum = -1;
+			int highColNum = -1;
+
+			if (startRowNum == endRowNum && endColNum == startColNum) {
+				if (selectedTiles.contains(endTile)) {
+					selectedTiles.remove(endTile);
+				} else {
+					selectedTiles.add(endTile);
+				}
+			} else if (App.getTerrainMap().isLocationInGrid(startRowNum, startColNum)
+					&& App.getTerrainMap().isLocationInGrid(endRowNum, endRowNum)) {
+				if (startRowNum < endRowNum) {
+					lowRowNum = startRowNum;
+					highRowNum = endRowNum;
+				} else {
+					lowRowNum = endRowNum;
+					highRowNum = startRowNum;
+				}
+				if (startColNum < endColNum) {
+					lowColNum = startColNum;
+					highColNum = endColNum;
+				} else {
+					lowColNum = endColNum;
+					highColNum = startColNum;
+				}
+
+				for (int rowIndex = lowRowNum; rowIndex < highRowNum + 1; rowIndex++) {
+					for (int colIndex = lowColNum; colIndex < highColNum + 1; colIndex++) {
+						if (selectedTiles.contains(App.getTerrainMap().getTileAt(rowIndex, colIndex))) {
+							selectedTiles.remove(App.getTerrainMap().getTileAt(rowIndex, colIndex));
+						} else {
+							selectedTiles.add(App.getTerrainMap().getTileAt(rowIndex, colIndex));
+						}
+					}
+				}
+			}
+			controller.getUndoRedoHandler().saveState();
+			controller.drawGridOnCanvas();
+		}
 	}
 
 }
