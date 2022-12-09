@@ -45,6 +45,9 @@ public class MountainMouseTool extends MouseTool{
 		if(newElevation > 255) {
 			newElevation = 255;
 		}
+		if (newElevation == 0) {
+			newElevation = 25;
+		}
 		mainTile.setElevation(newElevation);
 			
 		for (int count = -1; count < 2; count++) {
