@@ -109,6 +109,12 @@ public class TileEditorController {
 		currentTool = new SelectMouseTool(this);
 		drawGridOnCanvas();
 	}
+	
+	@FXML
+	void mountainActionButton(ActionEvent event) {
+		currentTool = new MountainMouseTool(this);
+		drawGridOnCanvas();
+	}
 
 	@FXML
 	void deselectAllAction(ActionEvent event) {
