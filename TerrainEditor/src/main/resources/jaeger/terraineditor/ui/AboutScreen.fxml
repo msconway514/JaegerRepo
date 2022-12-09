@@ -67,16 +67,22 @@
    <left>
       <VBox alignment="CENTER" BorderPane.alignment="CENTER">
          <children>
-            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Git Ninja: Max Robertson         SCRUM Master: Leandra Gottschalk Product Owner: Maya Conway         QA Testing Maven: Logan Hansen" wrappingWidth="200.0">
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Git Ninja: Max Robertson" />
+            <Text layoutX="18.0" layoutY="66.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Product Owner: Maya Conway" />
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="QA Testing Maven: Logan Hansen" wrappingWidth="200.0">
                <VBox.margin>
-                  <Insets top="70.0" />
+                  <Insets />
                </VBox.margin>
             </Text>
+            <Text layoutX="49.0" layoutY="57.0" strokeType="OUTSIDE" strokeWidth="0.0" text="SCRUM Master: Leandra Gottschalk" />
             <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Special Thanks:" />
             <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Jaeger Photo by Jerry Kirkhart on Flickr" />
             <Text strokeType="OUTSIDE" strokeWidth="0.0" text="3D code help from Afsal Villan" />
             <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Undo/Redo code help from Dale Skrien" />
          </children>
+         <BorderPane.margin>
+            <Insets left="10.0" />
+         </BorderPane.margin>
       </VBox>
    </left>
 </BorderPane>
