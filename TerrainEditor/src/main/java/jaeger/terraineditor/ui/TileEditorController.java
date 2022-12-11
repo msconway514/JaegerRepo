@@ -43,7 +43,7 @@ public class TileEditorController {
 	private Slider elevationSlider;
 	@FXML
 	private Canvas tileGridCanvas;
-
+ 
 
 	// FXML initializer and event handlers
 

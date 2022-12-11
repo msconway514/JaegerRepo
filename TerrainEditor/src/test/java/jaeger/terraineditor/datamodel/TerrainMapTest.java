@@ -28,14 +28,14 @@ class TerrainMapTest {
 		TerrainMap map = makeSampleTerrainMap();
 		map.smooth();
 		assertEquals(16, map.getTileAt(0, 0).getElevation());
-		assertEquals(23, map.getTileAt(0, 1).getElevation());
-		assertEquals(30, map.getTileAt(0, 2).getElevation());
+		assertEquals(22, map.getTileAt(0, 1).getElevation());
+		assertEquals(29, map.getTileAt(0, 2).getElevation());
 		assertEquals(18, map.getTileAt(1, 0).getElevation());
-		assertEquals(24, map.getTileAt(1, 1).getElevation());
-		assertEquals(28, map.getTileAt(1, 2).getElevation());
-		assertEquals(21, map.getTileAt(2, 0).getElevation());
-		assertEquals(24, map.getTileAt(2, 1).getElevation());
-		assertEquals(28, map.getTileAt(2, 2).getElevation());
+		assertEquals(23, map.getTileAt(1, 1).getElevation());
+		assertEquals(27, map.getTileAt(1, 2).getElevation());
+		assertEquals(20, map.getTileAt(2, 0).getElevation());
+		assertEquals(23, map.getTileAt(2, 1).getElevation());
+		assertEquals(27, map.getTileAt(2, 2).getElevation());
 		
 	}
 	
