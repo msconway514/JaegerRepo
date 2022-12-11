@@ -38,28 +38,12 @@ public class TileEditorController {
 	private UndoRedoHandler undoRedoHandler;
 
 	@FXML
-	private ToggleGroup ToolButtonGroup;
-	@FXML
 	private CheckBox showHeightCheckBox;
-	@FXML
-	private Button switchViewButton;
 	@FXML
 	private Slider elevationSlider;
 	@FXML
 	private Canvas tileGridCanvas;
-	@FXML
-	private Button exportButton;
 
-	@FXML
-	private ToggleButton toolButtonHeightPen;
-	@FXML
-	private ToggleButton toolButtonSelect;
-	@FXML
-	private ToggleGroup toolButtonToggleGroup;
-	@FXML
-	private ToggleButton toolButtonDeselectTiles;
-	@FXML
-	private ToggleButton fillHeightTool;
 
 	// FXML initializer and event handlers
 
