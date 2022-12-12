@@ -12,6 +12,10 @@ public class SelectMouseTool extends MouseTool {
 	private int startRowNum;
 	private int startColNum;
 
+	/**
+	 * initializes the selectMouseTool
+	 * @param controller the TileEditorController you're working on
+	 */
 	public SelectMouseTool(TileEditorController controller) {
 		super(controller);
 		selectedTiles = new ArrayList<>();
@@ -19,10 +23,17 @@ public class SelectMouseTool extends MouseTool {
 		startColNum = -1;
 	}
 	
+	/**
+	 * returns an ArrayList of selected tiles
+	 * @return the ArrayList of selected tiles
+	 */
 	public ArrayList<Tile> getSelectedTiles() {
 		return selectedTiles;	
 	}
 	
+	/**
+	 * clear the ArrayList of selected tiles
+	 */
 	public void deselectAll() {
 		selectedTiles.clear();
 	}
@@ -50,6 +61,10 @@ public class SelectMouseTool extends MouseTool {
 
 	}
 	
+	/**
+	 * changes the height of all highlighted tiles
+	 * @param event the highlight fill button getting pushed
+	 */
 	private void selectHighlightedArea(MouseEvent event) {
 		Tile endTile = controller.getTile(event.getX(), event.getY());
 		if (endTile != null) {

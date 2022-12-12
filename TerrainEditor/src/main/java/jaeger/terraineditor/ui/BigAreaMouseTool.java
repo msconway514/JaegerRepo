@@ -6,6 +6,10 @@ import javafx.scene.input.MouseEvent;
 
 public class BigAreaMouseTool extends MouseTool {
 
+	/**
+	 * Intializes the BigAreaMouseTool
+	 * @param controller the TileEditorController you're working on
+	 */
 	public BigAreaMouseTool(TileEditorController controller) {
 		super(controller);
 
@@ -32,7 +36,10 @@ public class BigAreaMouseTool extends MouseTool {
 	public void mouseMoved(MouseEvent event) {
 		
 	}
-
+	/**
+	 * Changes the height of a 3x3 set of tiles
+	 * @param event the button on the tileditorcontroller being pressed
+	 */
 	private void mouseArea(MouseEvent event) {
 		Tile mainTile = controller.getTile(event.getX(), event.getY());
 		int colIndex = mainTile.getColumn();
