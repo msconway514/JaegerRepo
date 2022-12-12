@@ -9,18 +9,6 @@ import javafx.scene.control.ChoiceBox;
 
 public class WelcomeScreenController {
 	
-    @FXML
-    private Button quitButton;
-
-	@FXML
-	private Button AboutButton;
-	
-    @FXML
-    private Button templateButton;
-
-	@FXML
-	private Button TerrainBuilderButton;
-
 	@FXML
 	private ChoiceBox<Integer> colChoiceBox;
 
