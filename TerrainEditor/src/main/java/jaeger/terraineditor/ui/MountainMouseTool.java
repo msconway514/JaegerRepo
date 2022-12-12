@@ -32,7 +32,7 @@ public class MountainMouseTool extends MouseTool{
 	public void mouseMoved(MouseEvent event) {
 		
 	}
-
+	
 	private void mouseArea(MouseEvent event) {
 		Tile mainTile = controller.getTile(event.getX(), event.getY());
 		int colIndex = mainTile.getColumn();
