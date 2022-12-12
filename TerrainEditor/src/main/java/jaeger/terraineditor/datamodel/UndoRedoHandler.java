@@ -15,6 +15,10 @@ public class UndoRedoHandler {
 	private TileEditorController controller;
 	
 	
+	/**
+	 * Initializes the undoredohandler
+	 * @param controller takes in the controller you're working on
+	 */
 	public UndoRedoHandler(TileEditorController controller) {
 		undoStack = new Stack<TileEditorController.State>();
 		redoStack = new Stack<TileEditorController.State>();
@@ -23,13 +27,18 @@ public class UndoRedoHandler {
 		undoStack.push(controller.createMemento());
 	}
 	
+	/**
+	 * Saves the state of the controller
+	 */
 	public void saveState() {
 		TileEditorController.State terrainMapState = controller.createMemento();
 		undoStack.push(terrainMapState);
 		redoStack.clear();
 	}
 	
-	
+	/**
+	 * undoes the most recent action
+	 */
 	public void undo() {
 		if (undoStack.size() == 1) // only the current state is on the stack
 			return;
@@ -39,7 +48,9 @@ public class UndoRedoHandler {
 		controller.restoreState(undoStack.peek());
 	}
 	
-	
+	/**
+	 * re-does the most recent action
+	 */
 	public void redo() {
 		if (redoStack.isEmpty())
 			return;

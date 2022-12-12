@@ -154,18 +154,32 @@ public class App extends Application {
 		App.setRoot("alternateViewScreen");	
 	}
 	
+	/**
+	 * returns the most recent action
+	 * @return the state of the map
+	 */
 	public State createMemento() {
 		return new State();
 	}
 	
-
+	/**
+	 * Creates the state of the most recent action
+	 * @author team Jaeger
+	 *
+	 */
 	public class State{
 		private TerrainMap map;
 		
+		/**
+		 * initializes the state
+		 */
 		public State() {
 			map = (TerrainMap) App.terrainMap.clone();
 		}
 		
+		/**
+		 * restores the most recent action
+		 */
 		public void restore() {
 			App.this.terrainMap = (TerrainMap) terrainMap.clone();
 		}
