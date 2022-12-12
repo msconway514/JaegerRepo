@@ -32,6 +32,7 @@ public class MountainMouseTool extends MouseTool{
 	public void mouseMoved(MouseEvent event) {
 		
 	}
+
 	/**
 	 * changes the height of the tiles in a 3x3 area so the tiles can be used as a mountain
 	 * @param event the mountain button being pressed.

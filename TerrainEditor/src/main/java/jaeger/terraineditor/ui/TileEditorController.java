@@ -399,22 +399,36 @@ public class TileEditorController {
 		getUndoRedoHandler().redo();
 	}
 	
+	/**
+	 * Returns the state of the terrainMap
+	 * @return- the state of the terrainMap
+	 */
 	public State createMemento() {
 		return new State();
 	}
-
+	
+	/**
+	 * Restores the terrainMap to a specified state
+	 * @param terrainmapState- the state you wish to restore terrainMap to
+	 */
 	public void restoreState(State terrainmapState) {
 		terrainmapState.restore();
 		drawGridOnCanvas();
 	}
-
+	
 	public class State {
 		private TerrainMap map;
-
+		
+		/**
+		 * Saves the state of the terrainMap
+		 */
 		public State() {
 			map = (TerrainMap) App.getTerrainMap().clone();
 		}
-
+		
+		/**
+		 * Sets the terrainMap to a specified state
+		 */
 		public void restore() {
 			App.setTerrainMap((TerrainMap) map.clone());
 
