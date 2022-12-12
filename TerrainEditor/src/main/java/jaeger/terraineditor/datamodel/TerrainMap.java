@@ -184,6 +184,9 @@ public class TerrainMap implements Cloneable{
 		this.numRows = newNumRows;
 	}
 	
+	/**
+	 * Clones the TerrainMap 
+	 */
 	public TerrainMap clone() {
 		try {
 			TerrainMap clone = (TerrainMap) super.clone();

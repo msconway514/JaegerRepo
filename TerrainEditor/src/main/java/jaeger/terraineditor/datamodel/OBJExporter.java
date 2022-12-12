@@ -22,7 +22,12 @@ public class OBJExporter {
 		exportAsOBJ(map, new File("Test.obj"));
 	}
 	
-	
+	/**
+	 * Exports the terrainMap as an obj file 
+	 * @param map- the terrainMap to export 
+	 * @param file- the file to export the obj to 
+	 * @throws IOException
+	 */
 	public static void exportAsOBJ(TerrainMap map, File file) throws IOException {
 		PrintWriter writer;
 		try {
