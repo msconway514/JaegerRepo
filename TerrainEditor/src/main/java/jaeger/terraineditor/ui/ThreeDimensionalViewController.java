@@ -27,8 +27,8 @@ public class ThreeDimensionalViewController extends Application {
 	private static final float WIDTH = 1000;
 	private static final float HEIGHT = 700;
 	public static final double BASE_THICKNESS_IN_MM = 5;
-	//public static final double SQUARE_SIZE_IN_MM = 30;
-	//public static final double MAX_ELEVATION_IN_MM = 60;
+	// public static final double SQUARE_SIZE_IN_MM = 30;
+	// public static final double MAX_ELEVATION_IN_MM = 60;
 
 	private double anchorX, anchorY;
 	private double anchorAngleX = 0;
@@ -36,26 +36,30 @@ public class ThreeDimensionalViewController extends Application {
 	private final DoubleProperty angleX = new SimpleDoubleProperty(0);
 	private final DoubleProperty angleY = new SimpleDoubleProperty(0);
 
+	/**
+	 * creates the group of 3d boxes and adjust the camera to a calculated position
+	 */
 	@Override
 	public void start(Stage primaryStage) {
 
 		SmartGroup group = new SmartGroup();
 
 		TerrainMap map = App.getTerrainMap();
-		
+
 		double biggerDimension = Math.max(map.getNumRows(), map.getNumColumns());
 		double squareSizeInMM = 1000 / biggerDimension;
 		double maxElevationInMM = squareSizeInMM * 2;
 		double baseThicknessInMM = squareSizeInMM / 6;
-				
+
 		for (int rowIndex = 0; rowIndex < map.getNumRows(); rowIndex++) {
 			for (int colIndex = 0; colIndex < map.getNumColumns(); colIndex++) {
 				int elevation = (map.getTileAt(rowIndex, colIndex).getElevation());
-				double elevationInMM = ( ((double) elevation / TerrainMap.MAX_ELEVATION) * maxElevationInMM) + baseThicknessInMM;
-				Box box = new Box(squareSizeInMM, squareSizeInMM, elevationInMM); //size 
-				box.translateXProperty().set(squareSizeInMM * colIndex - (map.getNumColumns()/2) * squareSizeInMM);
-				box.translateYProperty().set(squareSizeInMM * rowIndex - (map.getNumRows()/2) * squareSizeInMM);
-				box.translateZProperty().set(-1 * (elevationInMM-(elevationInMM/2)));
+				double elevationInMM = (((double) elevation / TerrainMap.MAX_ELEVATION) * maxElevationInMM)
+						+ baseThicknessInMM;
+				Box box = new Box(squareSizeInMM, squareSizeInMM, elevationInMM); // size
+				box.translateXProperty().set(squareSizeInMM * colIndex - (map.getNumColumns() / 2) * squareSizeInMM);
+				box.translateYProperty().set(squareSizeInMM * rowIndex - (map.getNumRows() / 2) * squareSizeInMM);
+				box.translateZProperty().set(-1 * (elevationInMM - (elevationInMM / 2)));
 				group.getChildren().add(box);
 			}
 		}
@@ -97,6 +101,13 @@ public class ThreeDimensionalViewController extends Application {
 		primaryStage.show();
 	}
 
+	/**
+	 * gets the mouse events and rotates the group of 3d objects
+	 * 
+	 * @param group
+	 * @param scene
+	 * @param stage
+	 */
 	private void initMouseControl(SmartGroup group, Scene scene, Stage stage) {
 		Rotate xRotate;
 		Rotate yRotate;
@@ -126,6 +137,11 @@ public class ThreeDimensionalViewController extends Application {
 		Rotate r;
 		Transform t = new Rotate();
 
+		/**
+		 * rotates the group along the X axis based on the keyboard or mouse angle input
+		 * 
+		 * @param ang
+		 */
 		void rotateByX(int ang) {
 			r = new Rotate(ang, Rotate.X_AXIS);
 			t = t.createConcatenation(r);
@@ -133,6 +149,11 @@ public class ThreeDimensionalViewController extends Application {
 			this.getTransforms().addAll(t);
 		}
 
+		/**
+		 * rotates the group along the Y axis based on the keyboard or mouse angle input
+		 * 
+		 * @param ang
+		 */
 		void rotateByY(int ang) {
 			r = new Rotate(ang, Rotate.Y_AXIS);
 			t = t.createConcatenation(r);
