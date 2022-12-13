@@ -78,7 +78,7 @@
          <children>
             <ImageView fitHeight="469.0" fitWidth="365.0" layoutX="68.0" layoutY="43.0" pickOnBounds="true" preserveRatio="true">
                <image>
-                  <Image url="@STONEDAHL%20JAEGER.png" />
+                  <Image url="@jaeger.jpg" />
                </image>
             </ImageView>
          </children></Pane>
