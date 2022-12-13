@@ -136,7 +136,7 @@ public class TerrainMap implements Cloneable{
 				numNeighbors++;
 			}
 		}
-		int returnTotal = Math.round(numTotal / numNeighbors);
+		int returnTotal = (int) Math.round((double)numTotal / numNeighbors);
 		if (returnTotal > 255) {
 			return 255;
 		} else if (returnTotal < 0) {
